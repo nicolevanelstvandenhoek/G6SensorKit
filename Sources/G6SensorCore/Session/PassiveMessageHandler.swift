@@ -162,7 +162,7 @@ final class PassiveMessageHandler {
             guard let ack = GlucoseBackfillRxMessage(data: data) else {
                 return [.unknown(data)]
             }
-            return handleBackfillAcknowledgement(ack)
+            return handleBackfillAcknowledgement(ack, at: date)
 
         case .calibrationDataRx:
             guard let message = CalibrationDataRxMessage(data: data) else {
@@ -202,6 +202,12 @@ final class PassiveMessageHandler {
         backfillBuffer?.append(data)
     }
 
+    /// Discards any in-progress backfill frames so leftover frames from an
+    /// earlier connection cannot be paired with a later acknowledgement.
+    func resetBackfillBuffer() {
+        backfillBuffer = nil
+    }
+
     // MARK: - Private
 
     /// A glucose frame dated from the persisted activation and session start,
@@ -236,7 +242,7 @@ final class PassiveMessageHandler {
         return age >= -Self.seededReadingMaxAhead && age <= Self.seededReadingMaxAge
     }
 
-    private func handleBackfillAcknowledgement(_ ack: GlucoseBackfillRxMessage) -> [PassiveEvent] {
+    private func handleBackfillAcknowledgement(_ ack: GlucoseBackfillRxMessage, at date: Date) -> [PassiveEvent] {
         defer { backfillBuffer = nil }
 
         guard let buffer = backfillBuffer, buffer.count > 0 else {
@@ -248,17 +254,14 @@ final class PassiveMessageHandler {
                 "Backfill acknowledged \(ack.bufferLength) bytes but no frames were observed"))]
         }
 
-        let complete = buffer.count == Int(ack.bufferLength)
+        guard buffer.count == Int(ack.bufferLength) else {
+            return [.error(.observationError(
+                "Backfill expected \(ack.bufferLength) bytes, but observed \(buffer.count)"))]
+        }
 
-        if complete {
-            guard ack.bufferCRC == buffer.crc16 else {
-                return [.error(.observationError(
-                    "Backfill expected CRC \(String(format: "%04x", ack.bufferCRC)), but was \(String(format: "%04x", buffer.crc16))"))]
-            }
-        } else {
-            // The CRC covers the whole buffer, so it cannot check a prefix.
-            log.default("Observed backfill incomplete: %{public}@ of %{public}@ bytes; delivering what arrived",
-                        String(buffer.count), String(ack.bufferLength))
+        guard ack.bufferCRC == buffer.crc16 else {
+            return [.error(.observationError(
+                "Backfill expected CRC \(String(format: "%04x", ack.bufferCRC)), but was \(String(format: "%04x", buffer.crc16))"))]
         }
 
         guard let timeMessage = lastTimeMessage, let activationDate = activationDate else {
@@ -266,26 +269,54 @@ final class PassiveMessageHandler {
                 "Backfill observed before any time frame; cannot date it, dropping"))]
         }
 
-        let glucose = buffer.glucose.map {
-            Glucose(transmitterID: transmitterID, status: ack.status, glucoseMessage: $0, timeMessage: timeMessage, activationDate: activationDate)
-        }
-
-        guard !glucose.isEmpty else {
+        let subMessages = buffer.glucose
+        guard !subMessages.isEmpty else {
             return []
         }
 
-        guard glucose.first!.glucoseMessage.timestamp <= glucose.last!.glucoseMessage.timestamp else {
-            return [.error(.observationError(
-                "Backfill timestamps out of order: \(glucose.first!.glucoseMessage.timestamp) - \(glucose.last!.glucoseMessage.timestamp)"))]
+        // The Dexcom app also requests non-glucose (encrypted/telemetry)
+        // streams over the backfill characteristic using the same 0x50/0x51
+        // opcode. Those streams have valid lengths and CRCs, but their decoded
+        // timestamps do not match the ack window.
+        guard subMessages.matchesBackfillWindow(ack, requireExactEndpoints: true) else {
+            log.default("Ignoring non-glucose backfill stream (ack %{public}@-%{public}@, buffer %{public}@-%{public}@, %d bytes)",
+                        String(ack.startTime), String(ack.endTime),
+                        String(subMessages.first!.timestamp), String(subMessages.last!.timestamp),
+                        buffer.count)
+            return []
         }
 
-        var events: [PassiveEvent] = [.backfill(glucose)]
-
-        if !complete {
-            events.append(.error(.observationError(
-                "Backfill delivered \(glucose.count) readings but was incomplete")))
+        // A window spanning a sensor change holds the previous session's
+        // readings too. Passive mode can't ask again, so keep the rest.
+        let sessionMessages: [GlucoseSubMessage]
+        if timeMessage.hasValidSensorSession {
+            sessionMessages = subMessages.filter { $0.timestamp >= timeMessage.sessionStartTime }
+        } else {
+            sessionMessages = subMessages
         }
 
-        return events
+        let droppedPreSessionCount = subMessages.count - sessionMessages.count
+        if droppedPreSessionCount > 0 {
+            log.default("Dropped %d backfill reading(s) before session start (%{public}@)",
+                        droppedPreSessionCount, String(timeMessage.sessionStartTime))
+        }
+
+        guard !sessionMessages.isEmpty else {
+            return []
+        }
+
+        let glucose = sessionMessages.map {
+            Glucose(transmitterID: transmitterID, status: ack.status, glucoseMessage: $0, timeMessage: timeMessage, activationDate: activationDate)
+        }
+
+        // The exact window check above already rejects telemetry, so a
+        // future-dated entry here is a clock issue: drop it, keep the rest.
+        let maxReadDate = date.addingTimeInterval(Self.seededReadingMaxAhead)
+        let current = glucose.filter { $0.readDate <= maxReadDate }
+        if current.count < glucose.count {
+            log.default("Dropped %d future-dated backfill reading(s)", glucose.count - current.count)
+        }
+
+        return current.isEmpty ? [] : [.backfill(current)]
     }
 }

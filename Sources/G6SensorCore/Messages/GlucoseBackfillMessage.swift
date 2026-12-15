@@ -91,6 +91,19 @@ struct GlucoseBackfillFrameBuffer {
         return frames.reduce(0, { $0 + $1.count })
     }
 
+    /// The leading whole frames that fit in `maxByteCount` bytes. Drops
+    /// frames past the acknowledged length; the CRC still checks the rest.
+    func prefix(maxByteCount: Int) -> GlucoseBackfillFrameBuffer {
+        var result = GlucoseBackfillFrameBuffer(identifier: identifier)
+        var total = 0
+        for frame in frames {
+            guard total + frame.count <= maxByteCount else { break }
+            result.frames.append(frame)
+            total += frame.count
+        }
+        return result
+    }
+
     var crc16: UInt16 {
         return frames.reduce(into: Data(), { $0.append($1) }).crc16
     }
@@ -118,5 +131,41 @@ struct GlucoseBackfillFrameBuffer {
 
             return GlucoseSubMessage(data: glucoseData[range])
         }
+    }
+}
+
+extension Array where Element == GlucoseSubMessage {
+    /// Whether decoded backfill entries fall within the acknowledgement's time
+    /// window in non-decreasing timestamp order.
+    ///
+    /// Passive mode sets `requireExactEndpoints` to `true`: the Dexcom app also
+    /// fetches encrypted/non-glucose telemetry over the same `0x50`/`0x51`
+    /// opcode with valid lengths and CRCs, and exact `startTime`/`endTime`
+    /// matching distinguishes real glucose backfill from opaque streams.
+    /// Active mode requests a ±5 min padded window that may be echoed back
+    /// unaligned to reading timestamps, so it sets `requireExactEndpoints` to
+    /// `false` and checks that every entry stays monotonically inside the window.
+    func matchesBackfillWindow(_ ack: GlucoseBackfillRxMessage, requireExactEndpoints: Bool) -> Bool {
+        guard let first = first, let last = last else {
+            return false
+        }
+        guard ack.startTime <= ack.endTime else {
+            return false
+        }
+        if requireExactEndpoints {
+            guard first.timestamp == ack.startTime, last.timestamp == ack.endTime else {
+                return false
+            }
+        }
+
+        var previous = ack.startTime
+        for message in self {
+            guard message.timestamp >= previous, message.timestamp <= ack.endTime else {
+                return false
+            }
+            previous = message.timestamp
+        }
+
+        return true
     }
 }

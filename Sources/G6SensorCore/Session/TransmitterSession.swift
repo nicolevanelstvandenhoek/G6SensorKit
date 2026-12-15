@@ -187,7 +187,8 @@ public final class TransmitterSession: TransmitterSessioning, TransmitterConnect
     private let lockedBondingAllowed: Locked<Bool> = Locked(true)
 
     /// When set, the next connection cycle requests backfill for the window.
-    /// Cleared after a successful backfill delivery.
+    /// Cleared after delivery, after invalid data, or after repeated
+    /// incomplete transfers; see `finishBackfill`.
     public var requestedBackfillWindow: DateInterval? {
         get { lockedBackfillWindow.value }
         set { lockedBackfillWindow.value = newValue }
@@ -246,6 +247,7 @@ public final class TransmitterSession: TransmitterSessioning, TransmitterConnect
         backfillLock.unlock()
 
         requestedBackfillWindow = nil
+        lockedIncompleteBackfill.value = nil
         shouldReadBattery = true
         shouldReadTransmitterVersion = true
 
@@ -379,14 +381,26 @@ public final class TransmitterSession: TransmitterSessioning, TransmitterConnect
 
                 // Requested before the remaining reads so the frames stream
                 // in behind them rather than stalling the connection.
-                var backfillAck: GlucoseBackfillRxMessage?
+                var backfill: (ack: GlucoseBackfillRxMessage, window: DateInterval)?
                 if let window = self.requestedBackfillWindow,
                    CalibrationState(rawValue: glucoseMessage.glucose.state).hasReliableGlucose {
-                    self.log.debug("Requesting backfill for %{public}@", String(describing: window))
-                    do {
-                        backfillAck = try self.requestBackfill(window: window, on: peripheral, activationDate: activationDate)
-                    } catch let error {
-                        self.log.error("Backfill request failed: %{public}@", String(describing: error))
+                    if Self.backfillRange(for: window, activationDate: activationDate) == nil {
+                        // Maps to no transmitter time (e.g. after a reset); asking again won't help.
+                        self.log.error("Backfill window %{public}@ is before activation; dropping it",
+                                       String(describing: window))
+                        self.clearBackfillWindow(window)
+                    } else {
+                        self.log.debug("Requesting backfill for %{public}@", String(describing: window))
+                        do {
+                            if let ack = try self.requestBackfill(window: window, on: peripheral, activationDate: activationDate) {
+                                backfill = (ack, window)
+                            } else {
+                                self.clearBackfillWindow(window)
+                            }
+                        } catch let error {
+                            // Transport failure: keep the window for the next cycle.
+                            self.log.error("Backfill request failed: %{public}@", String(describing: error))
+                        }
                     }
                 }
 
@@ -420,15 +434,11 @@ public final class TransmitterSession: TransmitterSessioning, TransmitterConnect
                     self.delegate?.transmitterSession(self, didRead: glucose)
                 }
 
-                if let ack = backfillAck {
-                    do {
-                        try self.drainBackfill(ack: ack, timeMessage: timeMessage, activationDate: activationDate)
-                        self.requestedBackfillWindow = nil
-                    } catch let error {
-                        self.log.error("Backfill failed: %{public}@", String(describing: error))
-                        self.delegateQueue.async {
-                            self.delegate?.transmitterSession(self, didError: error)
-                        }
+                // Uses the window that was requested, even if the property
+                // changed since, so acknowledged frames are always drained.
+                if let backfill = backfill {
+                    self.finishBackfill(window: backfill.window) {
+                        try self.drainBackfill(ack: backfill.ack, timeMessage: timeMessage, activationDate: activationDate)
                     }
                 }
             } catch let error {
@@ -533,13 +543,22 @@ public final class TransmitterSession: TransmitterSessioning, TransmitterConnect
     ///
     /// Returns nil when the transmitter reports nothing stored for the window,
     /// which is an empty result rather than a failure.
-    private func requestBackfill(window: DateInterval, on peripheral: PeripheralManager, activationDate: Date) throws -> GlucoseBackfillRxMessage? {
-        // Pad the window by ±5 minutes so boundary readings aren't lost.
+    /// The window in transmitter time, padded by ±5 minutes so boundary
+    /// readings aren't lost. Nil when it maps to no time after activation.
+    static func backfillRange(for window: DateInterval, activationDate: Date) -> (start: UInt32, end: UInt32)? {
         let padding = TimeInterval(minutes: 5)
-        let startTime = UInt32(max(0, window.start.addingTimeInterval(-padding).timeIntervalSince(activationDate)))
-        let endTime = UInt32(max(0, window.end.addingTimeInterval(padding).timeIntervalSince(activationDate)))
+        let start = window.start.addingTimeInterval(-padding).timeIntervalSince(activationDate)
+        let end = window.end.addingTimeInterval(padding).timeIntervalSince(activationDate)
+        guard end > 0, end <= TimeInterval(UInt32.max) else {
+            return nil
+        }
+        let startTime = UInt32(max(0, start))
+        let endTime = UInt32(end)
+        return endTime > startTime ? (startTime, endTime) : nil
+    }
 
-        guard endTime > startTime else {
+    private func requestBackfill(window: DateInterval, on peripheral: PeripheralManager, activationDate: Date) throws -> GlucoseBackfillRxMessage? {
+        guard let (startTime, endTime) = Self.backfillRange(for: window, activationDate: activationDate) else {
             throw TransmitterError.controlError("Invalid backfill window \(window)")
         }
 
@@ -563,11 +582,36 @@ public final class TransmitterSession: TransmitterSessioning, TransmitterConnect
         return ack
     }
 
-    /// Decodes what arrived and delivers it. `append` rejects out-of-sequence
-    /// frames, so a short buffer is a prefix rather than one with holes, and a
-    /// partial recovery is delivered instead of discarded.
-    private func drainBackfill(ack: GlucoseBackfillRxMessage, timeMessage: TransmitterTimeRxMessage, activationDate: Date) throws {
-        guard let buffer = awaitBackfillFrames(expecting: ack), buffer.count > 0 else {
+    /// Validates and decodes an active-mode backfill buffer.
+    ///
+    /// Active backfill requests are built from the last reading's timestamp
+    /// (which may predate a sensor change) and padded by ±5 minutes, so readings
+    /// from a previous session are filtered out rather than rejecting the batch.
+    /// Future-dated readings are dropped one by one for the same reason: the
+    /// window check has already established the batch is glucose.
+    ///
+    /// Throws only when the data is not this window's glucose (CRC or window
+    /// mismatch); retrying the same request would get the same answer.
+    static func decodeBackfill(
+        buffer receivedBuffer: GlucoseBackfillFrameBuffer,
+        ack: GlucoseBackfillRxMessage,
+        timeMessage: TransmitterTimeRxMessage,
+        activationDate: Date,
+        transmitterID: String,
+        now: Date = Date()
+    ) throws -> (glucose: [Glucose], complete: Bool, droppedPreSessionCount: Int, droppedFutureCount: Int, droppedExtraBytes: Int) {
+        // Frames past the acknowledged length are not part of this stream.
+        let buffer = receivedBuffer.prefix(maxByteCount: Int(ack.bufferLength))
+        let droppedExtraBytes = receivedBuffer.count - buffer.count
+
+        // An overlong stream must end the ack on a frame boundary, or the
+        // trimmed buffer looks short and would skip the CRC.
+        if receivedBuffer.count > Int(ack.bufferLength), buffer.count != Int(ack.bufferLength) {
+            throw TransmitterError.observationError(
+                "Backfill acknowledged \(ack.bufferLength) bytes, but \(receivedBuffer.count) arrived and the acknowledged length ends mid-frame")
+        }
+
+        guard buffer.count > 0 else {
             throw TransmitterError.observationError(
                 "Backfill acknowledged \(ack.bufferLength) bytes but no frames arrived")
         }
@@ -576,36 +620,153 @@ public final class TransmitterSession: TransmitterSessioning, TransmitterConnect
 
         if complete {
             guard ack.bufferCRC == buffer.crc16 else {
-                throw TransmitterError.observationError("Backfill expected CRC \(String(format: "%04x", ack.bufferCRC)), but was \(String(format: "%04x", buffer.crc16))")
+                throw TransmitterError.observationError(
+                    "Backfill expected CRC \(String(format: "%04x", ack.bufferCRC)), but was \(String(format: "%04x", buffer.crc16))")
             }
+        }
+
+        let subMessages = buffer.glucose
+        guard !subMessages.isEmpty else {
+            return ([], complete, 0, 0, droppedExtraBytes)
+        }
+
+        guard subMessages.matchesBackfillWindow(ack, requireExactEndpoints: false) else {
+            throw TransmitterError.observationError(
+                "Backfill time interval not reflected in glucose: \(ack.startTime)-\(ack.endTime), buffer: \(subMessages.first!.timestamp)-\(subMessages.last!.timestamp)")
+        }
+
+        let sessionMessages: [GlucoseSubMessage]
+        if timeMessage.hasValidSensorSession {
+            sessionMessages = subMessages.filter { $0.timestamp >= timeMessage.sessionStartTime }
         } else {
+            sessionMessages = subMessages
+        }
+        let droppedPreSessionCount = subMessages.count - sessionMessages.count
+
+        let decoded = sessionMessages.map {
+            Glucose(transmitterID: transmitterID, status: ack.status, glucoseMessage: $0, timeMessage: timeMessage, activationDate: activationDate)
+        }
+
+        let maxReadDate = now.addingTimeInterval(PassiveMessageHandler.seededReadingMaxAhead)
+        let glucose = decoded.filter { $0.readDate <= maxReadDate }
+        let droppedFutureCount = decoded.count - glucose.count
+
+        return (glucose, complete, droppedPreSessionCount, droppedFutureCount, droppedExtraBytes)
+    }
+
+    /// Incomplete transfers are retried this many times before the window is
+    /// dropped, so a transmitter that keeps cutting the stream short can't
+    /// cause a request every cycle forever.
+    static let maxIncompleteBackfillAttempts = 3
+
+    /// Incomplete attempts so far, keyed by window start: the manager moves
+    /// the end forward each cycle while the gap stays the same.
+    private let lockedIncompleteBackfill: Locked<(start: Date, attempts: Int)?> = Locked(nil)
+
+    /// Runs `drain` and decides whether `window` is requested again. Only an
+    /// incomplete transfer is retried; invalid data is final for the window.
+    /// Clears `window` and its retry count, unless the manager has queued a
+    /// different gap meanwhile.
+    private func clearBackfillWindow(_ window: DateInterval) {
+        lockedIncompleteBackfill.value = nil
+        lockedBackfillWindow.mutate { current in
+            if current?.start == window.start { current = nil }
+        }
+    }
+
+    private func finishBackfill(window: DateInterval, drain: () throws -> Bool) {
+        let clearWindow = { self.clearBackfillWindow(window) }
+
+        do {
+            if try drain() {
+                clearWindow()
+                return
+            }
+        } catch let error {
+            log.error("Backfill rejected, not retrying: %{public}@", String(describing: error))
+            clearWindow()
+            delegateQueue.async {
+                self.delegate?.transmitterSession(self, didError: error)
+            }
+            return
+        }
+
+        let attempts = lockedIncompleteBackfill.mutate { state in
+            let previous = state?.start == window.start ? state?.attempts ?? 0 : 0
+            state = (window.start, previous + 1)
+        }?.attempts ?? 1
+
+        guard attempts >= Self.maxIncompleteBackfillAttempts else {
+            log.default("Backfill incomplete (attempt %d of %d); will retry next cycle",
+                        attempts, Self.maxIncompleteBackfillAttempts)
+            return
+        }
+
+        clearWindow()
+        let error = TransmitterError.observationError(
+            "Backfill still incomplete after \(attempts) attempts; giving up on \(window)")
+        log.error("%{public}@", String(describing: error))
+        delegateQueue.async {
+            self.delegate?.transmitterSession(self, didError: error)
+        }
+    }
+
+    /// Decodes what arrived and delivers it. `append` rejects out-of-sequence
+    /// frames, so a short buffer is a prefix rather than one with holes, and a
+    /// partial recovery is delivered instead of discarded.
+    ///
+    /// Returns whether the whole buffer arrived; false is worth a retry.
+    /// Throws when the data is invalid, which a retry would not change.
+    private func drainBackfill(ack: GlucoseBackfillRxMessage, timeMessage: TransmitterTimeRxMessage, activationDate: Date) throws -> Bool {
+        defer {
+            backfillLock.lock()
+            backfillBuffer = nil
+            backfillLock.unlock()
+        }
+
+        guard let buffer = awaitBackfillFrames(expecting: ack), buffer.count > 0 else {
+            log.default("Backfill acknowledged %{public}@ bytes but no frames arrived", String(ack.bufferLength))
+            return false
+        }
+
+        let result = try Self.decodeBackfill(
+            buffer: buffer,
+            ack: ack,
+            timeMessage: timeMessage,
+            activationDate: activationDate,
+            transmitterID: id.id
+        )
+
+        if !result.complete {
             // CRC covers the whole buffer, so it cannot check a prefix.
             log.default("Backfill incomplete: %{public}@ of %{public}@ bytes; delivering what arrived",
                         String(buffer.count), String(ack.bufferLength))
         }
 
-        let glucose = buffer.glucose.map {
-            Glucose(transmitterID: id.id, status: ack.status, glucoseMessage: $0, timeMessage: timeMessage, activationDate: activationDate)
+        if result.droppedExtraBytes > 0 {
+            log.default("Ignored %{public}@ backfill byte(s) past the acknowledged length",
+                        String(result.droppedExtraBytes))
         }
 
-        guard glucose.count > 0 else {
-            return
+        if result.droppedPreSessionCount > 0 {
+            log.default("Dropped %{public}@ backfill reading(s) before session start (%{public}@)",
+                        String(result.droppedPreSessionCount), String(timeMessage.sessionStartTime))
         }
 
-        guard glucose.first!.glucoseMessage.timestamp <= glucose.last!.glucoseMessage.timestamp else {
-            throw TransmitterError.observationError("Backfill timestamps out of order: \(glucose.first!.glucoseMessage.timestamp) - \(glucose.last!.glucoseMessage.timestamp)")
+        if result.droppedFutureCount > 0 {
+            log.default("Dropped %{public}@ future-dated backfill reading(s)",
+                        String(result.droppedFutureCount))
         }
 
-        log.default("Backfill delivered %{public}@ readings", String(glucose.count))
+        if !result.glucose.isEmpty {
+            log.default("Backfill delivered %{public}@ readings", String(result.glucose.count))
 
-        delegateQueue.async {
-            self.delegate?.transmitterSession(self, didReadBackfill: glucose)
+            delegateQueue.async {
+                self.delegate?.transmitterSession(self, didReadBackfill: result.glucose)
+            }
         }
 
-        guard complete else {
-            throw TransmitterError.observationError(
-                "Backfill delivered \(glucose.count) readings but was incomplete; will retry the remainder")
-        }
+        return result.complete
     }
 }
 
