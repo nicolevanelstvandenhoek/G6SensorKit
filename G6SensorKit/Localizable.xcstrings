@@ -3,163 +3,483 @@
   "strings": {
     "A request is still in the queue for your transmitter. The app sends it when the transmitter connects. Keep your phone near the transmitter. If the transmitter battery is low, the transmitter may not connect.": {
       "comment": "Alert body when a queued command has waited several connection cycles",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er staat nog een verzoek in de wachtrij voor je zender. De app verstuurt het als de zender verbinding maakt. Houd je telefoon bij de zender. Als de zenderbatterij bijna leeg is, maakt de zender mogelijk geen verbinding."
+          }
+        }
+      }
     },
     "Calibration needed": {
       "comment": "Alert title for calibration request",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalibratie nodig"
+          }
+        }
+      }
     },
     "Dexcom G6 / ONE": {
       "comment": "Title for the G6SensorKit CGM manager",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dexcom G6 / ONE"
+          }
+        }
+      }
     },
     "Ended because you replaced the transmitter": {
       "comment": "Reason recorded when a session ends due to a transmitter swap",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beëindigd omdat je de zender hebt vervangen"
+          }
+        }
+      }
     },
     "Last session for this transmitter": {
       "comment": "Alert title when a transmitter cannot fit another full session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatste sessie voor deze zender"
+          }
+        }
+      }
     },
     "mg/dL": {
       "comment": "The short unit display string for milligrams of glucose per deciliter",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mg/dL"
+          }
+        }
+      }
     },
     "mmol/L": {
       "comment": "The short unit display string for millimoles of glucose per liter",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mmol/L"
+          }
+        }
+      }
     },
     "No readings arrived in the last 20 minutes. Keep your phone near your transmitter. If this continues, measure your glucose with a fingerstick meter.": {
       "comment": "Alert body for signal loss",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er zijn de afgelopen 20 minuten geen waarden binnengekomen. Houd je telefoon bij je zender. Blijft dit zo, meet je glucose dan met een vingerprikmeter."
+          }
+        }
+      }
     },
     "No sensor readings": {
       "comment": "Alert title for signal loss",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen sensorwaarden"
+          }
+        }
+      }
     },
     "OK": {
       "comment": "Alert acknowledgment button label",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
     },
     "Request not sent": {
       "comment": "Alert title when a command failed to send or expired unsent",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verzoek niet verstuurd"
+          }
+        }
+      }
     },
     "Sensor expired": {
       "comment": "Alert title for expired sensor",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor verlopen"
+          }
+        }
+      }
     },
     "Sensor expires in 2 hours": {
       "comment": "Alert title for sensor expiring soon",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor verloopt over 2 uur"
+          }
+        }
+      }
     },
     "Sensor expires in 24 hours": {
       "comment": "Alert title for sensor expiring in a day",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor verloopt over 24 uur"
+          }
+        }
+      }
     },
     "Sensor failed": {
       "comment": "Alert title for failed sensor",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor defect"
+          }
+        }
+      }
     },
     "Stopped by user": {
       "comment": "Reason recorded when a session ends because the user stopped it",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestopt door gebruiker"
+          }
+        }
+      }
     },
     "The app could not send a request to your transmitter and will not try again. Open the CGM settings and try again.": {
       "comment": "Alert body when a command failed to send",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De app kon een verzoek niet naar je zender sturen en probeert het niet opnieuw. Open de CGM-instellingen en probeer het opnieuw."
+          }
+        }
+      }
     },
     "The transmitter did not accept the start time. Try starting the sensor again.": {
       "comment": "Session start refused as stale",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De zender heeft de starttijd niet geaccepteerd. Probeer de sensor opnieuw te starten."
+          }
+        }
+      }
     },
     "The transmitter did not start a sensor session. Check that the transmitter is firmly in the sensor holder. Then try again.": {
       "comment": "Session start refused for an unclear reason",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De zender heeft geen sensorsessie gestart. Controleer of de zender stevig in de sensorhouder zit. Probeer het daarna opnieuw."
+          }
+        }
+      }
     },
     "The transmitter did not use your calibration. The app could not send it to your transmitter in time and will not try again. If you still want to calibrate, do a new fingerstick test and enter the value.": {
       "comment": "Alert body when a calibration failed to send or expired unsent",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De zender heeft je kalibratie niet gebruikt. De app kon hem niet op tijd naar je zender sturen en probeert het niet opnieuw. Wil je nog steeds kalibreren, doe dan een nieuwe vingerprikmeting en voer de waarde in."
+          }
+        }
+      }
     },
     "This transmitter reached the end of its %d-day life on %@. It cannot start a sensor session. You need a new transmitter.": {
       "comment": "Explanation when an expired transmitter refuses a session start (1: lifetime days, 2: expiry date)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze zender heeft op %2$@ het einde van zijn levensduur van %1$d dagen bereikt. Hij kan geen sensorsessie starten. Je hebt een nieuwe zender nodig."
+          }
+        }
+      }
     },
     "Transmitter battery getting low": {
       "comment": "Alert title for a low transmitter battery",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zenderbatterij raakt leeg"
+          }
+        }
+      }
     },
     "Transmitter battery very low": {
       "comment": "Alert title for a very low transmitter battery",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zenderbatterij bijna leeg"
+          }
+        }
+      }
     },
     "Transmitter expired": {
       "comment": "Alert title for an expired transmitter",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zender verlopen"
+          }
+        }
+      }
     },
     "Transmitter expiring soon": {
       "comment": "Alert title for a transmitter nearing end of life",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zender verloopt binnenkort"
+          }
+        }
+      }
     },
     "Transmitter not responding": {
       "comment": "Alert title when a queued command has waited several connection cycles",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zender reageert niet"
+          }
+        }
+      }
     },
     "Your new sensor session did not start. The app could not send the start request to your transmitter and will not try again. Open the CGM settings and start the sensor again. Keep your phone near the transmitter.": {
       "comment": "Alert body when a session start failed to send",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je nieuwe sensorsessie is niet gestart. De app kon het startverzoek niet naar je zender sturen en probeert het niet opnieuw. Open de CGM-instellingen en start de sensor opnieuw. Houd je telefoon bij de zender."
+          }
+        }
+      }
     },
     "Your new sensor session is not running yet. The start request is still in the queue for your transmitter. The app sends it when the transmitter connects. Keep your phone near the transmitter. If the transmitter battery is low, the transmitter may not connect.": {
       "comment": "Alert body when a session start has waited several connection cycles",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je nieuwe sensorsessie loopt nog niet. Het startverzoek staat nog in de wachtrij voor je zender. De app verstuurt het als de zender verbinding maakt. Houd je telefoon bij de zender. Als de zenderbatterij bijna leeg is, maakt de zender mogelijk geen verbinding."
+          }
+        }
+      }
     },
     "Your sensor reached the end of its session length. Replace the sensor. Readings can continue until the transmitter ends the session or you stop it.": {
       "comment": "Alert body for expired sensor",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je sensor heeft het einde van zijn sessieduur bereikt. Vervang de sensor. Waarden kunnen doorgaan tot de zender de sessie beëindigt of jij hem stopt."
+          }
+        }
+      }
     },
     "Your sensor session did not stop. The app could not send the stop request to your transmitter and will not try again. Open the CGM settings and stop the session again. Keep your phone near the transmitter.": {
       "comment": "Alert body when a session stop failed to send",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je sensorsessie is niet gestopt. De app kon het stopverzoek niet naar je zender sturen en probeert het niet opnieuw. Open de CGM-instellingen en stop de sessie opnieuw. Houd je telefoon bij de zender."
+          }
+        }
+      }
     },
     "Your sensor session ends in about 2 hours. Change your sensor soon to avoid a gap in readings.": {
       "comment": "Alert body for sensor expiring soon",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je sensorsessie eindigt over ongeveer 2 uur. Vervang je sensor binnenkort om een gat in de waarden te voorkomen."
+          }
+        }
+      }
     },
     "Your sensor session ends in about 24 hours. Plan to have a new sensor ready.": {
       "comment": "Alert body for sensor expiring in a day",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je sensorsessie eindigt over ongeveer 24 uur. Zorg dat je een nieuwe sensor klaar hebt."
+          }
+        }
+      }
     },
     "Your sensor session is still running. The stop request is still in the queue for your transmitter. The app sends it when the transmitter connects. Keep your phone near the transmitter. If the transmitter battery is low, the transmitter may not connect.": {
       "comment": "Alert body when a session stop has waited several connection cycles",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je sensorsessie loopt nog. Het stopverzoek staat nog in de wachtrij voor je zender. De app verstuurt het als de zender verbinding maakt. Houd je telefoon bij de zender. Als de zenderbatterij bijna leeg is, maakt de zender mogelijk geen verbinding."
+          }
+        }
+      }
     },
     "Your sensor stopped working and does not send readings. Remove it and start a new sensor. Until then, measure your glucose with a fingerstick meter.": {
       "comment": "Alert body for failed sensor",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je sensor werkt niet meer en stuurt geen waarden. Verwijder hem en start een nieuwe sensor. Meet tot die tijd je glucose met een vingerprikmeter."
+          }
+        }
+      }
     },
     "Your transmitter battery is getting low. It should last until the end of your current sensor. Order a new transmitter now, so that you are ready.": {
       "comment": "Alert body for a low transmitter battery",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je zenderbatterij raakt leeg. Hij zou het einde van je huidige sensor moeten halen. Bestel nu een nieuwe zender, zodat je klaar bent."
+          }
+        }
+      }
     },
     "Your transmitter battery is very low. It may stop sending readings at any time, also during a session. Replace the transmitter as soon as possible. If readings stop, measure your glucose with a fingerstick meter.": {
       "comment": "Alert body for a very low transmitter battery",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je zenderbatterij is bijna leeg. Hij kan op elk moment stoppen met waarden sturen, ook tijdens een sessie. Vervang de zender zo snel mogelijk. Stoppen de waarden, meet je glucose dan met een vingerprikmeter."
+          }
+        }
+      }
     },
     "Your transmitter does not have enough life left for another full sensor session after this one. Have a replacement transmitter ready before this sensor ends.": {
       "comment": "Alert body when a transmitter cannot fit another full session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je zender heeft na deze sensor niet genoeg levensduur meer voor nog een volledige sensorsessie. Zorg dat je een nieuwe zender klaar hebt voordat deze sensor afloopt."
+          }
+        }
+      }
     },
     "Your transmitter is asking for a fingerstick calibration to keep readings accurate.": {
       "comment": "Alert body for calibration request",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je zender vraagt om een vingerprikkalibratie om de waarden nauwkeurig te houden."
+          }
+        }
+      }
     },
     "Your transmitter is at the end of its life. It cannot start a new sensor session. To get glucose readings in this app, you need a new transmitter.": {
       "comment": "Alert body for an expired transmitter",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je zender is aan het einde van zijn levensduur. Hij kan geen nieuwe sensorsessie starten. Je hebt een nieuwe zender nodig om in deze app glucosewaarden te krijgen."
+          }
+        }
+      }
     },
     "Your transmitter reaches the end of its life soon. After that, your current sensor continues to run, but you cannot start a new sensor. Order a new transmitter now.": {
       "comment": "Alert body for a transmitter nearing end of life",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je zender bereikt binnenkort het einde van zijn levensduur. Daarna blijft je huidige sensor werken, maar kun je geen nieuwe sensor starten. Bestel nu een nieuwe zender."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

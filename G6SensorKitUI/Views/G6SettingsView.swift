@@ -279,21 +279,35 @@ struct G6SettingsView: View {
     @State private var showingWatchConfirmation = false
     @State private var showingCalibration = false
     @State private var copiedValue: String?
+    @State private var siteRevision = 0
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         List {
-            statusSection
-            if !viewModel.state.passiveModeEnabled, !viewModel.canStartSensor {
-                calibrationSection
+            Group {
+                Group {
+                    if isElara {
+                        elaraStatusSection
+                    } else {
+                        statusSection
+                    }
+                    if !viewModel.state.passiveModeEnabled, !viewModel.canStartSensor {
+                        calibrationSection
+                    }
+                    sensorSection
+                    transmitterSection
+                    if viewModel.showsWatchDirectRead {
+                        watchDirectReadSection
+                    }
+                    deleteSection
+                }
+                .listRowBackground(isElara ? elaraCardFill : nil)
             }
-            sensorSection
-            transmitterSection
-            if viewModel.showsWatchDirectRead {
-                watchDirectReadSection
-            }
-            deleteSection
+            .elaraRows()
         }
         .insetGroupedListStyle()
+        .scrollContentBackground(isElara ? .hidden : .automatic)
+        .background(isElara ? AnyView(elaraBackground.ignoresSafeArea()) : AnyView(EmptyView()))
         .navigationBarItems(trailing: Button(LocalizedString("Done", comment: "Settings done button"), action: viewModel.didFinish))
     }
 
@@ -714,6 +728,7 @@ struct G6SettingsView: View {
     private var sensorSection: some View {
         Section(header: Text(LocalizedString("Sensor", comment: "Settings section: sensor"))) {
             if viewModel.state.hasActiveSession || viewModel.state.sensorStartDate != nil {
+                if !isElara {
                 LabeledValueView(
                     label: LocalizedString("Sensor Start", comment: "Row label for the sensor start time"),
                     value: viewModel.state.hasSessionWithUnknownStart
@@ -726,6 +741,7 @@ struct G6SettingsView: View {
                         ? nil
                         : viewModel.state.sensorExpirationDate.map { Self.timeFormatter.string(from: $0) }
                 )
+                }
                 LabeledValueView(
                     label: LocalizedString("Sensor Code", comment: "Row label for the sensor code"),
                     value: viewModel.state.sensorCode
@@ -965,6 +981,320 @@ struct G6SettingsView: View {
             } message: {
                 Text(LocalizedString("This app stops reading from your transmitter. Your sensor session continues on the transmitter.", comment: "Confirmation message for removing the CGM"))
             }
+        }
+    }
+}
+
+// MARK: - Elara skin
+
+extension G6SettingsView {
+    /// Trio's Elara skin is on: the app writes this flag, the driver only reads it.
+    var isElara: Bool { UserDefaults.standard.bool(forKey: "TrioElaraSkinActive") }
+
+    var elaraCardFill: Color {
+        colorScheme == .dark ? Color.white.opacity(0.05) : Color.white.opacity(0.72)
+    }
+
+    var elaraBackground: LinearGradient {
+        colorScheme == .dark
+            ? LinearGradient(colors: [Color(red: 0.08, green: 0.15, blue: 0.35), Color(red: 0.05, green: 0.09, blue: 0.19), Color(red: 0.04, green: 0.06, blue: 0.11)], startPoint: .top, endPoint: .bottom)
+            : LinearGradient(colors: [Color(red: 0.86, green: 0.92, blue: 0.81), Color(red: 0.96, green: 0.97, blue: 0.94)], startPoint: .top, endPoint: .bottom)
+    }
+
+    private var elaraMuted: Color { Color(red: 143 / 255, green: 148 / 255, blue: 156 / 255) }
+
+    /// Low red, in range green, high in the high color, by the app's glucose limits (mg/dL).
+    private func elaraGlucoseColor(_ mgdl: Double) -> Color {
+        let defaults = UserDefaults.standard
+        let low = defaults.object(forKey: "TrioElaraLowMgdl") as? Double ?? 70
+        let high = defaults.object(forKey: "TrioElaraHighMgdl") as? Double ?? 180
+        if mgdl < low { return Color("LoopRed") }
+        if mgdl > high { return Color("loopHigh") }
+        return Color("LoopGreen")
+    }
+
+    /// Start and end of the sensor without the weekday, for a narrow line.
+    private static let elaraShortTimeFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.setLocalizedDateFormatFromTemplate("MMMdjmm")
+        return formatter
+    }()
+
+    private var elaraProgressColor: Color {
+        switch viewModel.phase {
+        case .expired, .failed, .transmitterExpired: return guidanceColors.critical
+        case .expiringSoon, .signalLoss: return guidanceColors.warning
+        case .warmup, .awaitingReading: return glucoseTintColor
+        case .active, .noSession: return Color("LoopGreen")
+        }
+    }
+
+    /// The label above the time left, or the state when there is no time to show.
+    private var elaraProgressLabel: String {
+        switch viewModel.phase {
+        case .noSession, .transmitterExpired:
+            return LocalizedString("No sensor session.", comment: "Lifecycle row when no session runs")
+        case .failed:
+            return LocalizedString("Sensor failed.", comment: "Lifecycle row after a sensor failure")
+        case .expired:
+            return LocalizedString("Sensor expired.", comment: "Lifecycle row once the session is over")
+        case .warmup:
+            return viewModel.remaining == nil
+                ? LocalizedString("Warming up.", comment: "Lifecycle row during warm-up of unknown length")
+                : LocalizedString("Warming up:", comment: "Lifecycle row label during warm-up, followed by the remaining time")
+        case .active, .expiringSoon, .signalLoss, .awaitingReading:
+            if viewModel.remaining != nil {
+                return LocalizedString("Sensor expires in:", comment: "Lifecycle row label during the session, followed by the remaining time")
+            }
+            return viewModel.phase == .awaitingReading
+                ? LocalizedString("Known after the first reading.", comment: "Lifecycle row before the first reading, when the session is not known yet")
+                : LocalizedString("Sensor start time unknown.", comment: "Lifecycle row when the session start is unknown")
+        }
+    }
+
+    private var elaraProgressLabelColor: Color {
+        switch viewModel.phase {
+        case .expired, .failed, .transmitterExpired: return guidanceColors.critical
+        default: return elaraMuted
+        }
+    }
+
+    var elaraStatusSection: some View {
+        Section {
+            elaraSensorCard
+            if viewModel.phase != .active {
+                sensorStatusRow
+            }
+            notices
+        }
+    }
+
+    /// Elara version of the status card, like the G7: the transmitter with the session's lifetime bar
+    /// and dates, then four tiles (last reading, next reading, transmitter battery, expiration) and the site.
+    private var elaraSensorCard: some View {
+        VStack(spacing: 10) {
+            HStack(spacing: 14) {
+                G6TransmitterImage(
+                    size: 88,
+                    isActive: !viewModel.sessionIsOver && viewModel.phase != .noSession && viewModel.phase != .transmitterExpired,
+                    assetName: viewModel.state.isAnubis ? "anubis" : "G6Transmitter"
+                )
+                VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(elaraProgressLabel.trimmingCharacters(in: CharacterSet(charactersIn: ":")))
+                            .font(.subheadline)
+                            .foregroundColor(elaraProgressLabelColor)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.7)
+                        if let remaining = viewModel.remaining {
+                            Text(Self.remainingComponents(remaining).map { $0.value + " " + $0.unit }.joined(separator: " "))
+                                .font(.system(size: 22, weight: .heavy))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
+                        }
+                    }
+                    GeometryReader { geometry in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(colorScheme == .dark ? Color.white.opacity(0.12) : Color.black.opacity(0.08))
+                            Capsule()
+                                .fill(viewModel.sessionIsOver ? Color(.systemGray3) : elaraProgressColor)
+                                .frame(width: geometry.size.width * viewModel.progressFraction)
+                        }
+                    }
+                    .frame(height: 8)
+                    if let start = viewModel.state.sensorStartDate, !viewModel.state.hasSessionWithUnknownStart,
+                       let end = viewModel.state.sensorExpirationDate
+                    {
+                        // Always one line: drop the weekday when it does not fit, then shrink
+                        ViewThatFits(in: .horizontal) {
+                            Text(Self.timeFormatter.string(from: start) + " – " + Self.timeFormatter.string(from: end))
+                                .fixedSize()
+                            Text(Self.elaraShortTimeFormatter.string(from: start) + " – " + Self.elaraShortTimeFormatter.string(from: end))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.6)
+                        }
+                        .font(.caption)
+                        .foregroundColor(elaraMuted)
+                    }
+                }
+            }
+            .accessibilityElement(children: .combine)
+
+            // A Grid so both tiles in a row get the height of the taller one.
+            Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+                GridRow {
+                    elaraTile(LocalizedString("Last reading", comment: "Label above the last reading row"), fillHeight: true) {
+                        elaraLastReadingValue
+                    }
+                    elaraTile(LocalizedString("Next reading", comment: "Elara sensor card tile: time until the next G6 reading"), fillHeight: true) {
+                        elaraNextReadingValue
+                    }
+                }
+                GridRow {
+                    elaraTile(LocalizedString("Transmitter Battery", comment: "Elara sensor card tile: transmitter battery level"), fillHeight: true) {
+                        Text(viewModel.batteryLevelText ?? "–")
+                            .font(.system(size: 17, weight: .heavy))
+                            .foregroundColor(elaraBatteryColor)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.8)
+                    }
+                    elaraTile(LocalizedString("Sensor Expiration", comment: "Row label for the sensor expiration time"), fillHeight: true) {
+                        Text(viewModel.state.hasSessionWithUnknownStart
+                            ? "–"
+                            : viewModel.state.sensorExpirationDate.map { Self.timeFormatter.string(from: $0) } ?? "–")
+                            .font(.system(size: 15, weight: .heavy))
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.7)
+                    }
+                }
+            }
+
+            elaraSiteMenu
+        }
+        .padding(.vertical, 4)
+    }
+
+    private var elaraBatteryColor: Color {
+        switch viewModel.state.batteryLevel {
+        case .unknown: return elaraMuted
+        case .normal: return Color("LoopGreen")
+        case .low: return guidanceColors.warning
+        case .veryLow: return guidanceColors.critical
+        }
+    }
+
+    /// Where the current sensor was placed (from the app's site log), across the full width.
+    /// Tap to choose another site; the app stores it in its site log.
+    private var elaraSiteMenu: some View {
+        let _ = siteRevision
+        let activatedAt = viewModel.state.sensorStartDate
+        return Menu {
+            ForEach((UserDefaults.standard.array(forKey: "TrioElaraSensorSites") as? [[String: String]]) ?? [], id: \.self) { site in
+                Button(site["label"] ?? "") {
+                    UserDefaults.standard.set(site["label"], forKey: "TrioElaraSensorSite")
+                    UserDefaults.standard.set(activatedAt ?? Date(), forKey: "TrioElaraSensorSiteDate")
+                    var info: [String: Any] = ["kind": "sensor", "site": site["id"] ?? ""]
+                    if let activatedAt { info["activatedAt"] = activatedAt }
+                    NotificationCenter.default.post(name: Notification.Name("TrioElaraSiteChosen"), object: nil, userInfo: info)
+                    siteRevision += 1
+                }
+            }
+        } label: {
+            elaraTile(LocalizedString("Site", comment: "Elara sensor card tile: where the sensor was last placed"), minHeight: 0) {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Image(systemName: "sensor.tag.radiowaves.forward")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundColor(Color("LoopGreen"))
+                    if let site = UserDefaults.standard.string(forKey: "TrioElaraSensorSite") {
+                        Text(site)
+                            .font(.system(size: 15, weight: .heavy))
+                            .lineLimit(1)
+                        if let placedAt = UserDefaults.standard.object(forKey: "TrioElaraSensorSiteDate") as? Date {
+                            Text(Self.timeFormatter.string(from: placedAt))
+                                .font(.caption)
+                                .foregroundColor(elaraMuted)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
+                        }
+                    } else {
+                        Text("–").font(.system(size: 15, weight: .heavy))
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.caption.weight(.semibold))
+                        .foregroundColor(.secondary)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func elaraTile<Content: View>(
+        _ label: String,
+        minHeight: CGFloat = 46,
+        fillHeight: Bool = false,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(label.uppercased())
+                .font(.system(size: 9, weight: .heavy))
+                .kerning(0.6)
+                .foregroundColor(elaraMuted)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            content()
+        }
+        .frame(maxWidth: .infinity, minHeight: minHeight, maxHeight: fillHeight ? .infinity : nil, alignment: .topLeading)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
+        .background(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(colorScheme == .dark ? Color.white.opacity(0.05) : Color.black.opacity(0.03))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(colorScheme == .dark ? Color.white.opacity(0.08) : Color.black.opacity(0.06), lineWidth: 1)
+        )
+    }
+
+    @ViewBuilder
+    private var elaraLastReadingValue: some View {
+        if viewModel.sessionIsOver {
+            Text(LocalizedString("Replace Sensor", comment: "Last reading row text once the session is over"))
+                .font(.system(size: 15, weight: .heavy))
+                .foregroundColor(guidanceColors.critical)
+        } else if let reading = viewModel.displayedReading {
+            VStack(alignment: .leading, spacing: 1) {
+                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                    Text(displayGlucosePreference.format(
+                        LoopQuantity(unit: .milligramsPerDeciliter, doubleValue: reading.glucoseMgDL),
+                        includeUnit: false))
+                        .font(.system(size: 20, weight: .heavy))
+                        .foregroundColor(elaraGlucoseColor(reading.glucoseMgDL))
+                    Text(displayGlucosePreference.unit.localizedShortUnitString)
+                        .font(.caption.weight(.semibold))
+                        .foregroundColor(elaraMuted)
+                }
+                if let trend = viewModel.trend {
+                    Text(trend.symbol + " " + trend.localizedDescription)
+                        .font(.caption)
+                        .foregroundColor(elaraMuted)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
+            }
+        } else if viewModel.phase == .warmup {
+            Text(LocalizedString("Sensor Warmup", comment: "Last reading row text during warmup"))
+                .font(.system(size: 15, weight: .heavy))
+        } else {
+            Text("– – –").font(.system(size: 20, weight: .heavy)).foregroundColor(elaraMuted)
+        }
+    }
+
+    /// Countdown to the next reading, or the minutes since the last one once it is late.
+    /// Hidden in warmup, because the last reading can come from the previous sensor.
+    @ViewBuilder
+    private var elaraNextReadingValue: some View {
+        if let latest = viewModel.state.latestReading?.date, !viewModel.sessionIsOver, viewModel.phase != .warmup {
+            TimelineView(.periodic(from: .now, by: 1)) { context in
+                let age = max(0, context.date.timeIntervalSince(latest))
+                if age < Self.readingInterval + Self.readingGrace {
+                    let remaining = max(0, Int((Self.readingInterval - age).rounded(.up)))
+                    Text(String(format: "%d:%02d", remaining / 60, remaining % 60))
+                        .font(.system(size: 20, weight: .heavy))
+                        .monospacedDigit()
+                } else {
+                    let minutes = Int(age / 60)
+                    let color: Color = minutes > 20 ? guidanceColors.critical : (minutes > 10 ? guidanceColors.warning : glucoseTintColor)
+                    Text(minutes < 90
+                        ? String(minutes) + " " + LocalizedString("min", comment: "Unit after the minutes-since-last-reading number")
+                        : String(minutes / 60) + " " + LocalizedString("hr", comment: "Unit after the hours-since-last-reading number"))
+                        .font(.system(size: 20, weight: .heavy))
+                        .foregroundColor(color)
+                }
+            }
+        } else {
+            Text("–").font(.system(size: 20, weight: .heavy)).foregroundColor(elaraMuted)
         }
     }
 }

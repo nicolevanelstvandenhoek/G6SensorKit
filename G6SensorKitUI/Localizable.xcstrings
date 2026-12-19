@@ -3,1111 +3,3363 @@
   "strings": {
     "%1$@ reads glucose from your G6 or Dexcom ONE transmitter through Bluetooth. It communicates with the transmitter directly, or it listens to the session of the Dexcom app. You select the method on the next screens.": {
       "comment": "Introduction: what the driver does (1: app name)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ leest glucose van je G6- of Dexcom ONE-zender via Bluetooth. De app communiceert rechtstreeks met de zender, of luistert mee met de sessie van de Dexcom-app. Je kiest de methode op de volgende schermen."
+          }
+        }
+      }
     },
     "%d days": {
       "comment": "Number of days (1: day count)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d dagen"
+          }
+        }
+      }
     },
     "%d mV": {
       "comment": "Voltage in millivolts (1: millivolts)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d mV"
+          }
+        }
+      }
     },
     "%d °C": {
       "comment": "Temperature in Celsius (1: degrees)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d °C"
+          }
+        }
+      }
     },
     "%d-hour": {
       "comment": "Warmup duration in hours, adjectival (1: hours)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d uur"
+          }
+        }
+      }
     },
     "%d-minute": {
       "comment": "Warmup duration in minutes, adjectival (1: minutes)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d minuten"
+          }
+        }
+      }
     },
     "A Dexcom receiver, or a pump that gets glucose from this transmitter, uses this channel. If you have such a device, it loses its connection and gets no readings. Select this only if no receiver or pump uses this transmitter. The change applies at the next connection of this app.": {
       "comment": "Warning before switching to the receiver or pump Bluetooth slot",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een Dexcom-ontvanger, of een pomp die glucose van deze zender krijgt, gebruikt dit kanaal. Heb je zo'n apparaat, dan verliest het de verbinding en krijgt het geen waarden. Kies dit alleen als geen ontvanger of pomp deze zender gebruikt. De wijziging gaat in bij de volgende verbinding van deze app."
+          }
+        }
+      }
     },
     "A large difference is usually temporary. One possible cause is pressure on the sensor while you sleep. Other possible causes are a new sensor that is still settling, or a fast glucose change that the sensor did not follow yet. A calibration to that value makes a large correction. When the cause goes away, the readings move just as far in the other direction. Wait and measure again. If the difference stays large, replace the sensor.": {
       "comment": "Calibration advice: large differences",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een groot verschil is meestal tijdelijk. Een mogelijke oorzaak is druk op de sensor terwijl je slaapt. Andere mogelijke oorzaken zijn een nieuwe sensor die nog moet inregelen, of een snelle glucoseverandering die de sensor nog niet heeft gevolgd. Een kalibratie naar die waarde maakt een grote correctie. Als de oorzaak verdwijnt, schuiven de waarden net zo ver de andere kant op. Wacht en meet opnieuw. Blijft het verschil groot, vervang dan de sensor."
+          }
+        }
+      }
     },
     "A large difference needs caution, not a calibration": {
       "comment": "Calibration advice heading: large differences",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een groot verschil vraagt om voorzichtigheid, niet om een kalibratie"
+          }
+        }
+      }
     },
     "A pairing request will appear": {
       "comment": "Pairing callout title",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er verschijnt een koppelverzoek"
+          }
+        }
+      }
     },
     "Accept the Bluetooth pairing request within about a minute. If it disappears, the app tries again on the next connection.": {
       "comment": "Pairing callout body while awaiting the prompt",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accepteer het Bluetooth-koppelverzoek binnen ongeveer een minuut. Verdwijnt het, dan probeert de app het opnieuw bij de volgende verbinding."
+          }
+        }
+      }
     },
     "Adults wear the sensor on the belly. Children aged 2 to 17 can use the belly or upper buttocks.": {
       "comment": "Apply-sensor site instruction",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volwassenen dragen de sensor op de buik. Kinderen van 2 tot 17 jaar kunnen de buik of de bovenkant van de billen gebruiken."
+          }
+        }
+      }
     },
     "After warmup": {
       "comment": "Why calibration is unavailable during warm-up",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na opwarmen"
+          }
+        }
+      }
     },
     "After You Calibrate": {
       "comment": "Calibration after-page: navigation title and header text",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na het kalibreren"
+          }
+        }
+      }
     },
     "Allow camera access in Settings to scan the Data Matrix code on your Dexcom transmitter packaging.": {
       "comment": "Camera denied alert message",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geef in Instellingen toegang tot de camera om de Data Matrix-code op de verpakking van je Dexcom-zender te scannen."
+          }
+        }
+      }
     },
     "Allow camera access in Settings to scan the Data Matrix code on your sensor applicator.": {
       "comment": "Camera denied alert message (sensor code)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geef in Instellingen toegang tot de camera om de Data Matrix-code op je sensorapplicator te scannen."
+          }
+        }
+      }
     },
     "Anubis Extra": {
       "comment": "Bluetooth slot option: the third slot only Anubis transmitters have",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anubis extra"
+          }
+        }
+      }
     },
     "Apple Watch": {
       "comment": "Section title for the watch reading the G6 transmitter directly",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch"
+          }
+        }
+      }
     },
     "Apply a new sensor": {
       "comment": "Apply-sensor screen title",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een nieuwe sensor aanbrengen"
+          }
+        }
+      }
     },
     "Applying Your Sensor": {
       "comment": "Navigation title for placement guide",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je sensor aanbrengen"
+          }
+        }
+      }
     },
     "ATTACH TRANSMITTER": {
       "comment": "Section label for the attach-transmitter steps",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZENDER BEVESTIGEN"
+          }
+        }
+      }
     },
     "Battery": {
       "comment": "Navigation title for battery details",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batterij"
+          }
+        }
+      }
     },
     "Battery B discharges first. It controls whether the transmitter can complete a session.": {
       "comment": "Footer explaining what battery B means",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batterij B raakt het eerst leeg. Die bepaalt of de zender een sessie kan afmaken."
+          }
+        }
+      }
     },
     "Before You Calibrate": {
       "comment": "Calibration why-page: navigation title and header text",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voor het kalibreren"
+          }
+        }
+      }
     },
     "Before you switch, close the Dexcom app and turn off its Bluetooth access, or delete the app. Only one app on this phone can communicate with the transmitter. If the Dexcom app is still connected, the two apps interfere and you can lose readings.": {
       "comment": "Warning shown before turning passive mode off",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sluit voor je overschakelt de Dexcom-app en zet de Bluetooth-toegang ervan uit, of verwijder de app. Maar één app op deze telefoon kan met de zender communiceren. Is de Dexcom-app nog verbonden, dan storen de twee apps elkaar en kun je waarden missen."
+          }
+        }
+      }
     },
     "Bluetooth Channel": {
       "comment": "Picker label for the transmitter Bluetooth slot",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth-kanaal"
+          }
+        }
+      }
     },
     "Calibrate": {
       "comment": "Button title to send the calibration",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalibreren"
+          }
+        }
+      }
     },
     "Calibrate Anyway": {
       "comment": "Button title to send a calibration despite the large difference",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toch kalibreren"
+          }
+        }
+      }
     },
     "Calibrate only with a value from a blood glucose meter. Use a fingertip sample. Enter the exact value within 5 minutes of the test, and do not round it. Never calibrate with a reading from another CGM.": {
       "comment": "Calibration advice: fingersticks only",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalibreer alleen met een waarde van een bloedglucosemeter. Gebruik bloed uit je vingertop. Voer de exacte waarde binnen 5 minuten na de meting in en rond niet af. Kalibreer nooit met een waarde van een andere CGM."
+          }
+        }
+      }
     },
     "Calibration": {
       "comment": "Settings section: calibration",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalibratie"
+          }
+        }
+      }
     },
     "Calibration is available after warmup. Do not make insulin decisions from early readings. Use a fingerstick meter and follow the instructions of your care team.": {
       "comment": "Footer explaining warm-up restrictions",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalibreren kan na het opwarmen. Neem geen insulinebeslissingen op basis van de eerste waarden. Gebruik een vingerprikmeter en volg de instructies van je behandelteam."
+          }
+        }
+      }
     },
     "Calibration Needed": {
       "comment": "Status highlight when a calibration is requested",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalibratie nodig"
+          }
+        }
+      }
     },
     "Calibration Not Sent": {
       "comment": "Title shown when a calibration failed to send",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalibratie niet verstuurd"
+          }
+        }
+      }
     },
     "Calibrations must be between %1$@ and %2$@. If your meter reads outside that range, do not calibrate. Treat the value and follow the instructions of your care team.": {
       "comment": "Validation message for out-of-range calibration (1: minimum with unit, 2: maximum with unit)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalibraties moeten tussen %1$@ en %2$@ liggen. Geeft je meter een waarde buiten dat bereik, kalibreer dan niet. Behandel de waarde en volg de instructies van je behandelteam."
+          }
+        }
+      }
     },
     "Camera access is off": {
       "comment": "Camera denied alert title",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cameratoegang staat uit"
+          }
+        }
+      }
     },
     "Cancel": {
       "comment": "Cancel button",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuleer"
+          }
+        }
+      }
     },
     "Check that the Dexcom app is installed and connected to this transmitter. Check that the transmitter ID is correct. Keep your phone next to the transmitter. Bluetooth must be on.": {
       "comment": "Pairing troubleshooting body in passive mode",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleer of de Dexcom-app is geïnstalleerd en met deze zender is verbonden. Controleer of de zender-ID klopt. Houd je telefoon naast de zender. Bluetooth moet aan staan."
+          }
+        }
+      }
     },
     "Check that the Dexcom app is not connected to this transmitter. Check that the transmitter ID is correct. Keep your phone next to the transmitter. Bluetooth must be on.": {
       "comment": "Pairing troubleshooting body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleer of de Dexcom-app niet met deze zender is verbonden. Controleer of de zender-ID klopt. Houd je telefoon naast de zender. Bluetooth moet aan staan."
+          }
+        }
+      }
     },
     "Choose how to connect": {
       "comment": "Connection mode screen heading",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies hoe je verbinding maakt"
+          }
+        }
+      }
     },
     "Clean the insertion site with alcohol. Let it dry.": {
       "comment": "Insert step 2 body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak de inbrengplek schoon met alcohol. Laat het drogen."
+          }
+        }
+      }
     },
     "Connected to your transmitter": {
       "comment": "Pairing status: connected",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbonden met je zender"
+          }
+        }
+      }
     },
     "Connecting to your transmitter": {
       "comment": "Pairing screen heading",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinding maken met je zender"
+          }
+        }
+      }
     },
     "Connection": {
       "comment": "Transmitter details section header for connection mode",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinding"
+          }
+        }
+      }
     },
     "Connection Mode": {
       "comment": "Navigation title for connection mode screen",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindingsmodus"
+          }
+        }
+      }
     },
     "Continue": {
       "comment": "Button title to continue",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ga verder"
+          }
+        }
+      }
     },
     "Copied": {
       "comment": "Confirmation shown briefly after copying a settings value",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gekopieerd"
+          }
+        }
+      }
     },
     "Copy": {
       "comment": "Context menu action to copy a settings value",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer"
+          }
+        }
+      }
     },
     "Current length": {
       "comment": "Label for the saved session length",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huidige duur"
+          }
+        }
+      }
     },
     "days": {
       "comment": "Days unit after a remaining-time number",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dagen"
+          }
+        }
+      }
     },
     "Delete CGM": {
       "comment": "Button to delete the CGM manager",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder CGM"
+          }
+        }
+      }
     },
     "Delete this CGM?": {
       "comment": "Confirmation title for deleting the CGM",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze CGM verwijderen?"
+          }
+        }
+      }
     },
     "Dexcom G6": {
       "comment": "Introduction screen product title",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dexcom G6"
+          }
+        }
+      }
     },
     "Dexcom G6 / ONE": {
       "comment": "Navigation title for settings",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dexcom G6 / ONE"
+          }
+        }
+      }
     },
     "Difference": {
       "comment": "Calibration entry row: meter value minus sensor reading",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschil"
+          }
+        }
+      }
     },
     "Direct": {
       "comment": "Connection mode option: direct",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechtstreeks"
+          }
+        }
+      }
     },
     "Direct mode communicates with the transmitter directly. You can start, stop and calibrate sessions here. While direct mode is on, the Dexcom app must not be connected to this transmitter.": {
       "comment": "Footer explaining direct mode",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De rechtstreekse modus communiceert direct met de zender. Je kunt hier sessies starten, stoppen en kalibreren. Zolang de rechtstreekse modus aan staat, mag de Dexcom-app niet met deze zender verbonden zijn."
+          }
+        }
+      }
     },
     "Discard the applicator. Follow your local rules for items that touched blood.": {
       "comment": "Insert step 9 note",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gooi de applicator weg. Volg de regels in je omgeving voor spullen die met bloed in aanraking zijn geweest."
+          }
+        }
+      }
     },
     "Do not dose from early readings": {
       "comment": "Warm-up callout title",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doseer niet op basis van de eerste waarden"
+          }
+        }
+      }
     },
     "Do not make insulin decisions from the first readings after warmup, or from readings that do not match how you feel. Use a fingerstick meter instead, and follow the instructions of your care team.": {
       "comment": "Warm-up callout body about dosing safety",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neem geen insulinebeslissingen op basis van de eerste waarden na het opwarmen, of op basis van waarden die niet kloppen met hoe je je voelt. Gebruik dan een vingerprikmeter en volg de instructies van je behandelteam."
+          }
+        }
+      }
     },
     "Do not touch the metal contacts. Do not scratch the bottom, because this can break the waterproof seal.": {
       "comment": "Attach step 1 note",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raak de metalen contacten niet aan. Kras niet op de onderkant, want dan kan de waterdichte afdichting breken."
+          }
+        }
+      }
     },
     "Do not use it if the packaging is damaged or open. Keep the packaging until the session ends.": {
       "comment": "Insert step 4 note",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik hem niet als de verpakking beschadigd of open is. Bewaar de verpakking tot de sessie is afgelopen."
+          }
+        }
+      }
     },
     "Done": {
       "comment": "Done button",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaar"
+          }
+        }
+      }
     },
     "Enter a number.": {
       "comment": "Validation message for non-numeric calibration entry",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voer een getal in."
+          }
+        }
+      }
     },
     "Enter the Code": {
       "comment": "Return to entering the sensor code",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voer de code in"
+          }
+        }
+      }
     },
     "Enter your sensor code": {
       "comment": "Sensor code screen heading",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voer je sensorcode in"
+          }
+        }
+      }
     },
     "Enter your transmitter ID": {
       "comment": "Transmitter ID screen heading",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voer je zender-ID in"
+          }
+        }
+      }
     },
     "Entered at %@. The app sends it when the transmitter connects.": {
       "comment": "Pending calibration detail (1: time entered)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingevoerd om %@. De app verstuurt hem als de zender verbinding maakt."
+          }
+        }
+      }
     },
     "Expected to expire": {
       "comment": "Transmitter detail label for expiry",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verloopt naar verwachting"
+          }
+        }
+      }
     },
     "Fingersticks only": {
       "comment": "Calibration advice heading: fingersticks only",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen vingerprikken"
+          }
+        }
+      }
     },
     "Firmware": {
       "comment": "Transmitter detail label for firmware",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Firmware"
+          }
+        }
+      }
     },
     "First used": {
       "comment": "Transmitter detail label for activation date",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eerst gebruikt"
+          }
+        }
+      }
     },
     "Fold the safety guard until it breaks. Discard it.": {
       "comment": "Insert step 7 body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vouw de beschermkap om tot hij afbreekt. Gooi hem weg."
+          }
+        }
+      }
     },
     "Get the applicator with the sensor code that you entered. Remove its cover.": {
       "comment": "Insert step 4 body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pak de applicator met de sensorcode die je hebt ingevoerd. Haal de beschermkap eraf."
+          }
+        }
+      }
     },
     "HOW TO APPLY A SENSOR": {
       "comment": "Apply-sensor help button",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EEN SENSOR AANBRENGEN"
+          }
+        }
+      }
     },
     "How to apply a sensor": {
       "comment": "Apply-sensor help screen title",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zo breng je een sensor aan"
+          }
+        }
+      }
     },
     "How to Calibrate": {
       "comment": "Calibration how-page: navigation title and header text",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zo kalibreer je"
+          }
+        }
+      }
     },
     "hr": {
       "comment": "Unit after the hours-since-last-reading number",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "u"
+          }
+        }
+      }
     },
     "hrs": {
       "comment": "Hours unit after a remaining-time number",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "uur"
+          }
+        }
+      }
     },
     "IDs that start with 4 are Dexcom G5 transmitters. This app does not support them.": {
       "comment": "Validation message for G5 transmitter ID",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID's die met 4 beginnen zijn Dexcom G5-zenders. Deze app ondersteunt die niet."
+          }
+        }
+      }
     },
     "In passive mode, you manage sessions and calibrations in the Dexcom app.": {
       "comment": "Explanation replacing the session action buttons in passive mode",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In de passieve modus beheer je sessies en kalibraties in de Dexcom-app."
+          }
+        }
+      }
     },
     "INSERT SENSOR": {
       "comment": "Section label for the insert-sensor steps",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SENSOR INBRENGEN"
+          }
+        }
+      }
     },
     "Insert the sensor on clean skin in the centre of the oval, not on the adhesive itself.": {
       "comment": "Insert step 3 note",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breng de sensor in op schone huid in het midden van het ovaal, niet op de kleeflaag zelf."
+          }
+        }
+      }
     },
     "Keep at least 8 cm (3 inches) away from insulin pump sites and injection sites. Do not use scars, bony areas or the area at your waistband.": {
       "comment": "Apply-sensor spacing instruction",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Houd minstens 8 cm afstand van infusieplekken en injectieplekken. Gebruik geen littekens, benige plekken of de plek bij je broeksband."
+          }
+        }
+      }
     },
     "Keep the tab showing the sensor code. Do not touch the adhesive.": {
       "comment": "Insert step 5 note",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Houd het lipje met de sensorcode zichtbaar. Raak de kleeflaag niet aan."
+          }
+        }
+      }
     },
     "Large Difference": {
       "comment": "Title of the alert for a calibration far from the sensor reading",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groot verschil"
+          }
+        }
+      }
     },
     "Last checked": {
       "comment": "Transmitter detail label for last battery read",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatst gecontroleerd"
+          }
+        }
+      }
     },
     "Last reading": {
       "comment": "Label above the last reading row",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatste meting"
+          }
+        }
+      }
     },
     "Left on your skin: the sensor wire and the transmitter holder. The sensor is in.": {
       "comment": "Insert step 10 body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op je huid blijven de sensordraad en de zenderhouder achter. De sensor zit erin."
+          }
+        }
+      }
     },
     "Lifetime": {
       "comment": "Transmitter details section header for lifetime",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levensduur"
+          }
+        }
+      }
     },
     "Lift the applicator from your skin.": {
       "comment": "Insert step 9 body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Til de applicator van je huid."
+          }
+        }
+      }
     },
     "Listen to the Dexcom app": {
       "comment": "Connection mode option: passive",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meeluisteren met de Dexcom-app"
+          }
+        }
+      }
     },
     "Listening to the Dexcom app": {
       "comment": "Pairing callout title in passive mode",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luistert mee met de Dexcom-app"
+          }
+        }
+      }
     },
     "Looking for your transmitter…": {
       "comment": "Pairing status: searching",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoeken naar je zender…"
+          }
+        }
+      }
     },
     "Low": {
       "comment": "Battery level: low",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laag"
+          }
+        }
+      }
     },
     "Meter Value": {
       "comment": "Calibration entry row: the fingerstick value field",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meterwaarde"
+          }
+        }
+      }
     },
     "mg/dL": {
       "comment": "The short unit display string for milligrams of glucose per deciliter",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mg/dL"
+          }
+        }
+      }
     },
     "min": {
       "comment": "Minutes unit after a remaining-time number",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min"
+          }
+        }
+      }
     },
     "min remaining": {
       "comment": "Minutes unit after a remaining-time number, last unit shown",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min over"
+          }
+        }
+      }
     },
     "mmol/L": {
       "comment": "The short unit display string for millimoles of glucose per liter",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mmol/L"
+          }
+        }
+      }
     },
     "Model": {
       "comment": "Transmitter detail label for model",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        }
+      }
     },
     "Modified transmitters can keep a sensor running after the standard 10 days. This length sets when this app shows your sensor as expired and sends the expiry alerts. It does not stop the session on the transmitter. If the transmitter keeps the session running, this app keeps getting readings and keeps using them. To end the session, use Stop Sensor Session. Sensor readings can drift when you wear a sensor longer. If a reading does not match how you feel, compare it with a fingerstick meter.": {
       "comment": "Footer explaining extended session length and its accuracy caveat",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aangepaste zenders kunnen een sensor langer dan de standaard 10 dagen laten werken. Deze duur bepaalt wanneer deze app je sensor als verlopen toont en de meldingen over het verlopen stuurt. De sessie op de zender stopt er niet door. Laat de zender de sessie doorlopen, dan blijft deze app waarden ontvangen en gebruiken. Gebruik Stop sensorsessie om de sessie te beëindigen. Sensorwaarden kunnen afwijken als je een sensor langer draagt. Klopt een waarde niet met hoe je je voelt, vergelijk hem dan met een vingerprikmeter."
+          }
+        }
+      }
     },
     "Next": {
       "comment": "Next button",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgende"
+          }
+        }
+      }
     },
     "Next reading in %1$@": {
       "comment": "Accessibility label for the countdown to the next reading (1: duration)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgende meting over %1$@"
+          }
+        }
+      }
     },
     "No code on your sensor?": {
       "comment": "Sensor code callout title",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen code op je sensor?"
+          }
+        }
+      }
     },
     "No readings for more than 20 minutes. Keep your phone near the transmitter.": {
       "comment": "Status message after signal loss",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al meer dan 20 minuten geen waarden. Houd je telefoon bij de zender."
+          }
+        }
+      }
     },
     "No Recent Reading": {
       "comment": "Title of the alert for a calibration without a recent sensor reading",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen recente meting"
+          }
+        }
+      }
     },
     "No Sensor": {
       "comment": "Status highlight when no session is running",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen sensor"
+          }
+        }
+      }
     },
     "No sensor": {
       "comment": "Why calibration is unavailable without a session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen sensor"
+          }
+        }
+      }
     },
     "No sensor session.": {
       "comment": "Lifecycle row when no session runs",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen sensorsessie."
+          }
+        }
+      }
     },
     "Normal": {
       "comment": "Battery level: within normal operating range",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normaal"
+          }
+        }
+      }
     },
     "Not on the first day": {
       "comment": "Calibration advice heading: timing",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet op de eerste dag"
+          }
+        }
+      }
     },
     "Not used": {
       "comment": "Value when a session runs without a sensor code",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet gebruikt"
+          }
+        }
+      }
     },
     "On the transmitter box, next to the barcode.": {
       "comment": "Transmitter ID: location on the box",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op de doos van de zender, naast de streepjescode."
+          }
+        }
+      }
     },
     "Only Anubis transmitters have this channel. This channel is still in test. If readings stop, change back to Phone App. The change applies at the next connection of this app.": {
       "comment": "Warning before switching to the Anubis extra Bluetooth slot",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen Anubis-zenders hebben dit kanaal. Dit kanaal is nog in de testfase. Stoppen de waarden, schakel dan terug naar Telefoon-app. De wijziging gaat in bij de volgende verbinding van deze app."
+          }
+        }
+      }
     },
     "Only when glucose is stable": {
       "comment": "Calibration advice heading: stability",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen als je glucose stabiel is"
+          }
+        }
+      }
     },
     "Open Settings": {
       "comment": "Open Settings button",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Instellingen"
+          }
+        }
+      }
     },
     "Optional: if you use a skin adhesive, draw an empty oval on the skin and let it dry.": {
       "comment": "Insert step 3 body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optioneel: gebruik je een huidlijm, teken dan een leeg ovaal op de huid en laat het drogen."
+          }
+        }
+      }
     },
     "Or on the back of the transmitter itself.": {
       "comment": "Transmitter ID: location on the transmitter",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Of op de achterkant van de zender zelf."
+          }
+        }
+      }
     },
     "Pair a new transmitter?": {
       "comment": "Confirmation title for pairing a new transmitter",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een nieuwe zender koppelen?"
+          }
+        }
+      }
     },
     "Pair New Sensor": {
       "comment": "Button to begin a new sensor session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppel nieuwe sensor"
+          }
+        }
+      }
     },
     "Pair New Transmitter": {
       "comment": "Row to pair a different transmitter",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppel nieuwe zender"
+          }
+        }
+      }
     },
     "Pairing": {
       "comment": "Navigation title for pairing screen",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppelen"
+          }
+        }
+      }
     },
     "Passive Mode": {
       "comment": "Toggle label for passive (listen-only) mode",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passieve modus"
+          }
+        }
+      }
     },
     "Passive mode listens to the Dexcom G6 or ONE app on this phone. That app must be installed and must run a sensor session with this transmitter. Start, stop and calibrate in the Dexcom app.": {
       "comment": "Footer explaining passive mode",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De passieve modus luistert mee met de Dexcom G6- of ONE-app op deze telefoon. Die app moet geïnstalleerd zijn en een sensorsessie met deze zender draaien. Starten, stoppen en kalibreren doe je in de Dexcom-app."
+          }
+        }
+      }
     },
     "Passive mode never pairs with the transmitter. The Dexcom G6 or ONE app must be installed and connected to this transmitter. This app listens to the session of the Dexcom app.": {
       "comment": "Pairing callout body in passive mode",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De passieve modus koppelt nooit met de zender. De Dexcom G6- of ONE-app moet geïnstalleerd zijn en met deze zender verbonden zijn. Deze app luistert mee met de sessie van de Dexcom-app."
+          }
+        }
+      }
     },
     "Pending Calibration": {
       "comment": "Row label for a calibration the app did not send yet",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalibratie in afwachting"
+          }
+        }
+      }
     },
     "Phone App (Default)": {
       "comment": "Bluetooth slot option: the Dexcom phone app slot",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefoon-app (standaard)"
+          }
+        }
+      }
     },
     "Press the wide end of the transmitter until it clicks into the holder.": {
       "comment": "Attach step 4 body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Druk op het brede uiteinde van de zender tot hij in de houder klikt."
+          }
+        }
+      }
     },
     "Push and release the button to insert the sensor.": {
       "comment": "Insert step 8 body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Druk de knop in en laat los om de sensor in te brengen."
+          }
+        }
+      }
     },
     "Put the applicator flat against your skin, horizontally and not upright. Then push it firmly against your skin.": {
       "comment": "Insert step 6 body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leg de applicator plat tegen je huid, horizontaal en niet rechtop. Druk hem daarna stevig tegen je huid."
+          }
+        }
+      }
     },
     "Read Before Calibrating": {
       "comment": "Button on the calibration entry page that opens the full advice",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lees dit voor je kalibreert"
+          }
+        }
+      }
     },
     "Read on Apple Watch": {
       "comment": "Toggle for the watch reading the G6 transmitter directly",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lees af op Apple Watch"
+          }
+        }
+      }
     },
     "Read on Apple Watch?": {
       "comment": "Confirmation title for the watch reading the G6 transmitter directly",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aflezen op Apple Watch?"
+          }
+        }
+      }
     },
     "Readings appear when they arrive from the transmitter, about every 5 minutes.": {
       "comment": "Explanation shown once warm-up has completed",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waarden verschijnen zodra ze van de zender binnenkomen, ongeveer elke 5 minuten."
+          }
+        }
+      }
     },
     "Readings may be missing or late. The transmitter may respond slowly or not at all. This includes when you stop a session or calibrate. Replace the transmitter as soon as possible. If readings stop, measure your glucose with a fingerstick meter.": {
       "comment": "Settings banner body when the transmitter battery is very low",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waarden kunnen ontbreken of te laat komen. De zender reageert mogelijk traag of helemaal niet, ook als je een sessie stopt of kalibreert. Vervang de zender zo snel mogelijk. Stoppen de waarden, meet je glucose dan met een vingerprikmeter."
+          }
+        }
+      }
     },
     "Receiver or Pump": {
       "comment": "Bluetooth slot option: the Dexcom receiver or pump slot",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ontvanger of pomp"
+          }
+        }
+      }
     },
     "Recommended": {
       "comment": "Badge on the recommended connection mode",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aanbevolen"
+          }
+        }
+      }
     },
     "Remove both adhesive labels.": {
       "comment": "Insert step 5 body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder beide kleeflabels."
+          }
+        }
+      }
     },
     "Remove the transmitter from its box. Clean the bottom with an alcohol wipe and let it dry.": {
       "comment": "Attach step 1 body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haal de zender uit de doos. Maak de onderkant schoon met een alcoholdoekje en laat het drogen."
+          }
+        }
+      }
     },
     "Replace Now": {
       "comment": "Battery level: very low, replace transmitter",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vervang nu"
+          }
+        }
+      }
     },
     "Replace Sensor": {
       "comment": "Last reading row text once the session is over",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vervang sensor"
+          }
+        }
+      }
     },
     "Replace your sensor now. You get no glucose readings until you replace it.": {
       "comment": "Status message once the session is over",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vervang je sensor nu. Je krijgt geen glucosewaarden tot je hem vervangt."
+          }
+        }
+      }
     },
     "Reported lifetime": {
       "comment": "Transmitter detail label for reported lifetime",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemelde levensduur"
+          }
+        }
+      }
     },
     "Resistance": {
       "comment": "Transmitter detail label for battery resistance",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weerstand"
+          }
+        }
+      }
     },
     "Rub your fingers around the patch three times to secure it.": {
       "comment": "Attach step 5 body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrijf drie keer met je vingers rond de pleister om hem goed vast te zetten."
+          }
+        }
+      }
     },
     "Save": {
       "comment": "Save session length button",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaar"
+          }
+        }
+      }
     },
     "Save Anyway": {
       "comment": "Confirm a session length that ends the current sensor",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toch bewaren"
+          }
+        }
+      }
     },
     "Scan applicator code": {
       "comment": "Scan applicator barcode button",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan applicatorcode"
+          }
+        }
+      }
     },
     "Scan package code": {
       "comment": "Scan package barcode button",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan verpakkingscode"
+          }
+        }
+      }
     },
     "Sensor": {
       "comment": "Settings section: sensor",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor"
+          }
+        }
+      }
     },
     "Sensor Code": {
       "comment": "Navigation title for sensor code entry",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensorcode"
+          }
+        }
+      }
     },
     "Sensor Could Not Start": {
       "comment": "Title shown when the last session start failed",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor kon niet starten"
+          }
+        }
+      }
     },
     "Sensor Ending Soon": {
       "comment": "Status title in the last 24 hours of a session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor verloopt binnenkort"
+          }
+        }
+      }
     },
     "Sensor Expiration": {
       "comment": "Row label for the sensor expiration time",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor verloopt"
+          }
+        }
+      }
     },
     "Sensor Expired": {
       "comment": "Status highlight for expired sensor",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor verlopen"
+          }
+        }
+      }
     },
     "Sensor expired.": {
       "comment": "Lifecycle row once the session is over",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor verlopen."
+          }
+        }
+      }
     },
     "Sensor expires in:": {
       "comment": "Lifecycle row label during the session, followed by the remaining time",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor verloopt over:"
+          }
+        }
+      }
     },
     "Sensor Failed": {
       "comment": "Status highlight for failed sensor",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor defect"
+          }
+        }
+      }
     },
     "Sensor failed.": {
       "comment": "Lifecycle row after a sensor failure",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor defect."
+          }
+        }
+      }
     },
     "Sensor OK": {
       "comment": "Status title during a normal session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor OK"
+          }
+        }
+      }
     },
     "Sensor Reading": {
       "comment": "Calibration entry row: the current sensor value",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensorwaarde"
+          }
+        }
+      }
     },
     "Sensor session found": {
       "comment": "Pairing success label for an existing session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensorsessie gevonden"
+          }
+        }
+      }
     },
     "Sensor Start": {
       "comment": "Row label for the sensor start time",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensorstart"
+          }
+        }
+      }
     },
     "Sensor start time unknown.": {
       "comment": "Lifecycle row when the session start is unknown",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starttijd van de sensor onbekend."
+          }
+        }
+      }
     },
     "Sensor Warmup": {
       "comment": "Status highlight during warm-up",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensor opwarmen"
+          }
+        }
+      }
     },
     "Sent at the next connection": {
       "comment": "Calibration advice heading: when it is sent",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wordt verstuurd bij de volgende verbinding"
+          }
+        }
+      }
     },
     "Session Length": {
       "comment": "Navigation title for sensor life settings",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessieduur"
+          }
+        }
+      }
     },
     "Should end at %1$@, in about %2$d minutes": {
       "comment": "Warm-up completion time (1: time, 2: minutes remaining)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zou om %1$@ moeten stoppen, over ongeveer %2$d minuten"
+          }
+        }
+      }
     },
     "Signal Loss": {
       "comment": "Status highlight for signal loss",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signaalverlies"
+          }
+        }
+      }
     },
     "Signal Lost": {
       "comment": "Status title after signal loss",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signaal verloren"
+          }
+        }
+      }
     },
     "Slide the transmitter tab into the slot at the narrow end of the holder.": {
       "comment": "Attach step 3 body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schuif het lipje van de zender in de sleuf aan het smalle uiteinde van de houder."
+          }
+        }
+      }
     },
     "Start a new sensor to get glucose readings.": {
       "comment": "Status message without a session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start een nieuwe sensor om glucosewaarden te krijgen."
+          }
+        }
+      }
     },
     "Start a sensor in the Dexcom app to get glucose readings.": {
       "comment": "Status message without a session in passive mode",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start een sensor in de Dexcom-app om glucosewaarden te krijgen."
+          }
+        }
+      }
     },
     "Start Without a Code": {
       "comment": "Button to start a session with no sensor code",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start zonder code"
+          }
+        }
+      }
     },
     "Start without a sensor code?": {
       "comment": "Confirmation title for a code-less session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starten zonder sensorcode?"
+          }
+        }
+      }
     },
     "STEP %d of 10": {
       "comment": "Insert-sensor step counter (1: step number)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "STAP %d van 10"
+          }
+        }
+      }
     },
     "STEP %d of 4": {
       "comment": "Attach-transmitter step counter (1: step number)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "STAP %d van 4"
+          }
+        }
+      }
     },
     "Still looking": {
       "comment": "Pairing troubleshooting title",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog aan het zoeken"
+          }
+        }
+      }
     },
     "Stop Not Sent": {
       "comment": "Title shown when a session stop failed to send",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop niet verstuurd"
+          }
+        }
+      }
     },
     "Stop Not Sent Yet": {
       "comment": "Title shown while a session stop has waited several connection cycles",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop nog niet verstuurd"
+          }
+        }
+      }
     },
     "Stop Sensor Session": {
       "comment": "Button to stop the sensor session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop sensorsessie"
+          }
+        }
+      }
     },
     "Stop Session": {
       "comment": "Confirm stop session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop sessie"
+          }
+        }
+      }
     },
     "Stop this sensor session?": {
       "comment": "Confirmation title for stopping a session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze sensorsessie stoppen?"
+          }
+        }
+      }
     },
     "Stopping Sensor Session…": {
       "comment": "Disabled row shown while a session stop waits for the transmitter",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensorsessie wordt gestopt…"
+          }
+        }
+      }
     },
     "Switch to Direct Mode": {
       "comment": "Confirm turning passive mode off",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schakel over naar rechtstreeks"
+          }
+        }
+      }
     },
     "Switch to direct mode?": {
       "comment": "Confirmation title for turning passive mode off",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overschakelen naar rechtstreekse modus?"
+          }
+        }
+      }
     },
     "Tap Pair on the iOS prompt": {
       "comment": "Pairing callout title while awaiting the prompt",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op Koppel in de iOS-melding"
+          }
+        }
+      }
     },
     "Temperature": {
       "comment": "Transmitter detail label for temperature",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperatuur"
+          }
+        }
+      }
     },
     "The 4-digit code is on the adhesive label of the applicator. Each sensor has its own code. Use the code from the applicator that you will insert. A code from a different applicator makes readings inaccurate.": {
       "comment": "Sensor code: where to find it",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De code van 4 cijfers staat op het kleeflabel van de applicator. Elke sensor heeft zijn eigen code. Gebruik de code van de applicator die je gaat inbrengen. Een code van een andere applicator maakt de waarden onnauwkeurig."
+          }
+        }
+      }
     },
     "The app could not send the stop to the transmitter. The session continues. Keep your phone near the transmitter and stop the session again.": {
       "comment": "Shown when a session stop failed to send",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De app kon de stop niet naar de zender sturen. De sessie gaat door. Houd je telefoon bij de zender en stop de sessie opnieuw."
+          }
+        }
+      }
     },
     "The app could not send your last calibration to the transmitter. The transmitter did not use it. To calibrate, do a new fingerstick test and enter the value.": {
       "comment": "Shown when a calibration failed to send or expired unsent",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De app kon je laatste kalibratie niet naar de zender sturen. De zender heeft hem niet gebruikt. Doe een nieuwe vingerprikmeting en voer de waarde in om te kalibreren."
+          }
+        }
+      }
     },
     "The app does not accept calibrations during warmup. During the first 12 to 24 hours, readings can still settle. Wait a day before you decide that the sensor is wrong.": {
       "comment": "Calibration advice: timing",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De app accepteert geen kalibraties tijdens het opwarmen. In de eerste 12 tot 24 uur kunnen de waarden nog inregelen. Wacht een dag voor je besluit dat de sensor niet klopt."
+          }
+        }
+      }
     },
     "The camera couldn't start. Try again or type the code manually.": {
       "comment": "Scanner failed to start",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De camera kon niet starten. Probeer het opnieuw of typ de code zelf in."
+          }
+        }
+      }
     },
     "The camera couldn't start. Try again or type the ID manually.": {
       "comment": "Scanner failed to start",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De camera kon niet starten. Probeer het opnieuw of typ de ID zelf in."
+          }
+        }
+      }
     },
     "The sensor start is in the queue. The app sends it when the transmitter connects again. This can take up to 5 minutes.": {
       "comment": "Shown while a session start is waiting for the next connection",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De sensorstart staat in de wachtrij. De app verstuurt hem als de zender weer verbinding maakt. Dit kan tot 5 minuten duren."
+          }
+        }
+      }
     },
     "The session stop is in the queue. The app sends it when the transmitter connects again. This can take up to 5 minutes. Readings continue until then.": {
       "comment": "Shown while a session stop is waiting for the next connection",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De sessiestop staat in de wachtrij. De app verstuurt hem als de zender weer verbinding maakt. Dit kan tot 5 minuten duren. Tot dan gaan de waarden door."
+          }
+        }
+      }
     },
     "The site must be fully dry. If it is not dry, the adhesive does not stick.": {
       "comment": "Insert step 2 note",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De plek moet helemaal droog zijn. Is hij niet droog, dan plakt de kleeflaag niet."
+          }
+        }
+      }
     },
     "The stop is still in the queue, so the session continues. The app sends the stop when the transmitter connects. Keep your phone near the transmitter. If the transmitter battery is low, the transmitter may not connect.": {
       "comment": "Shown while a session stop has waited several connection cycles",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De stop staat nog in de wachtrij, dus de sessie gaat door. De app verstuurt de stop als de zender verbinding maakt. Houd je telefoon bij de zender. Als de zenderbatterij bijna leeg is, maakt de zender mogelijk geen verbinding."
+          }
+        }
+      }
     },
     "The transmitter checks every calibration. It may accept the value, ask for a second value, or reject it. When it asks for a value, a notification tells you.": {
       "comment": "Calibration advice: refusals",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De zender controleert elke kalibratie. Hij kan de waarde accepteren, om een tweede waarde vragen of hem weigeren. Als hij om een waarde vraagt, krijg je een melding."
+          }
+        }
+      }
     },
     "The transmitter connects about every 5 minutes. The app sends the calibration at the next connection. Until then, the settings screen shows it as pending. If the app cannot send it in time, a notification tells you. Then you can enter a new value.": {
       "comment": "Calibration advice: when it is sent",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De zender maakt ongeveer elke 5 minuten verbinding. De app verstuurt de kalibratie bij de volgende verbinding. Tot dan toont het instellingenscherm hem als in afwachting. Kan de app hem niet op tijd versturen, dan krijg je een melding. Daarna kun je een nieuwe waarde invoeren."
+          }
+        }
+      }
     },
     "The transmitter may refuse it": {
       "comment": "Calibration advice heading: refusals",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De zender kan hem weigeren"
+          }
+        }
+      }
     },
     "The trend must be flat. Do not calibrate if a meal, insulin, a correction or exercise in about the last hour can change your glucose. Do not calibrate while you treat a low. The sensor is several minutes behind blood glucose. A calibration while glucose changes teaches the sensor a wrong value.": {
       "comment": "Calibration advice: stability",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De trend moet vlak zijn. Kalibreer niet als een maaltijd, insuline, een correctie of beweging in ongeveer het laatste uur je glucose kan veranderen. Kalibreer niet terwijl je een hypo behandelt. De sensor loopt een aantal minuten achter op je bloedglucose. Een kalibratie terwijl je glucose verandert, leert de sensor een verkeerde waarde."
+          }
+        }
+      }
     },
     "The watch connects to the transmitter on its own Bluetooth channel. It continues to get readings when your phone is out of range. The watch only reads glucose. You start, stop and calibrate sessions on this phone.": {
       "comment": "Footer explaining the watch reading the G6 transmitter directly",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het horloge maakt via een eigen Bluetooth-kanaal verbinding met de zender. Het blijft waarden krijgen als je telefoon buiten bereik is. Het horloge leest alleen glucose. Sessies starten, stoppen en kalibreren doe je op deze telefoon."
+          }
+        }
+      }
     },
     "The watch will use the channel of a Dexcom receiver or pump. If a receiver or pump gets glucose from this transmitter, that device loses its connection and gets no readings. Turn this on only if no receiver or pump uses this transmitter.": {
       "comment": "Warning before the watch takes the receiver or pump Bluetooth slot",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het horloge gebruikt het kanaal van een Dexcom-ontvanger of pomp. Krijgt een ontvanger of pomp glucose van deze zender, dan verliest dat apparaat de verbinding en krijgt het geen waarden. Zet dit alleen aan als geen ontvanger of pomp deze zender gebruikt."
+          }
+        }
+      }
     },
     "The watch will use the channel of the Dexcom app. Do not connect the Dexcom app to this transmitter while the watch reads it.": {
       "comment": "Warning before the watch takes the phone app Bluetooth slot",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het horloge gebruikt het kanaal van de Dexcom-app. Verbind de Dexcom-app niet met deze zender zolang het horloge hem afleest."
+          }
+        }
+      }
     },
     "The watch will use the extra channel of Anubis transmitters. This channel is still in test. If the watch stops getting readings, turn this off.": {
       "comment": "Warning before the watch takes the Anubis extra Bluetooth slot",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het horloge gebruikt het extra kanaal van Anubis-zenders. Dit kanaal is nog in de testfase. Krijgt het horloge geen waarden meer, zet dit dan uit."
+          }
+        }
+      }
     },
     "There is no recent sensor reading, so the app cannot compare your meter value. A large difference can make the sensor less accurate.": {
       "comment": "Calibration warning when there is no recent sensor reading to compare",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er is geen recente sensorwaarde, dus de app kan je meterwaarde niet vergelijken. Een groot verschil kan de sensor minder nauwkeurig maken."
+          }
+        }
+      }
     },
     "There is no recent sensor reading. Wait for the next reading.": {
       "comment": "Calibration entry warning: no recent reading",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er is geen recente sensorwaarde. Wacht op de volgende meting."
+          }
+        }
+      }
     },
     "This also changes your current sensor. With %1$@, it ends on %2$@.": {
       "comment": "Session length footer while a session runs (1: length in days, 2: end date)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit verandert ook je huidige sensor. Met %1$@ eindigt hij op %2$@."
+          }
+        }
+      }
     },
     "This app": {
       "comment": "Fallback when the host app name cannot be read",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze app"
+          }
+        }
+      }
     },
     "This app communicates with the transmitter directly. You start and stop sensor sessions and enter sensor codes and calibrations here. The Dexcom app must not be connected to this transmitter.": {
       "comment": "Direct mode explanation",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze app communiceert rechtstreeks met de zender. Je start en stopt sensorsessies en voert hier sensorcodes en kalibraties in. De Dexcom-app mag niet met deze zender verbonden zijn."
+          }
+        }
+      }
     },
     "This app does not know that code. Check the digits on the applicator label, or start without a code.": {
       "comment": "Validation message for unrecognized sensor code",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze app kent die code niet. Controleer de cijfers op het label van de applicator, of start zonder code."
+          }
+        }
+      }
     },
     "This app listens to the session that the Dexcom G6 or ONE app runs on this phone. You need the Dexcom app. You manage sessions, sensor codes and calibrations in the Dexcom app.": {
       "comment": "Passive mode explanation",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze app luistert mee met de sessie die de Dexcom G6- of ONE-app op deze telefoon draait. Je hebt de Dexcom-app nodig. Sessies, sensorcodes en kalibraties beheer je in de Dexcom-app."
+          }
+        }
+      }
     },
     "This app stops reading from your transmitter. Your sensor session continues on the transmitter.": {
       "comment": "Confirmation message for removing the CGM",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze app stopt met het lezen van je zender. Je sensorsessie gaat door op de zender."
+          }
+        }
+      }
     },
     "This app uses the channel that is usually for a Dexcom receiver or pump. The phone app channel stays free for another device.": {
       "comment": "Footer for the receiver or pump Bluetooth slot",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze app gebruikt het kanaal dat normaal voor een Dexcom-ontvanger of pomp is. Het kanaal van de telefoon-app blijft vrij voor een ander apparaat."
+          }
+        }
+      }
     },
     "This app uses the extra channel of Anubis transmitters. The other two channels stay free for other devices.": {
       "comment": "Footer for the Anubis extra Bluetooth slot",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze app gebruikt het extra kanaal van Anubis-zenders. De andere twee kanalen blijven vrij voor andere apparaten."
+          }
+        }
+      }
     },
     "This app uses the same Bluetooth channel as the Dexcom app. Change it only if another device, such as a watch, needs this channel.": {
       "comment": "Footer for the phone app Bluetooth slot",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze app gebruikt hetzelfde Bluetooth-kanaal als de Dexcom-app. Verander dit alleen als een ander apparaat, zoals een horloge, dit kanaal nodig heeft."
+          }
+        }
+      }
     },
     "This app works with Dexcom G6 and Dexcom ONE transmitters. This app does not support older G5 transmitters. Their IDs start with 4.": {
       "comment": "Transmitter ID: supported hardware note",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze app werkt met Dexcom G6- en Dexcom ONE-zenders. Oudere G5-zenders worden niet ondersteund. Hun ID begint met 4."
+          }
+        }
+      }
     },
     "This code has no sensor code. Scan the code on the applicator label, not the code on the sensor box.": {
       "comment": "Scanner hint: barcode without a sensor code",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze code bevat geen sensorcode. Scan de code op het label van de applicator, niet de code op de sensordoos."
+          }
+        }
+      }
     },
     "This code has no transmitter ID. Scan a code on the transmitter box.": {
       "comment": "Scanner hint: barcode without a transmitter ID",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze code bevat geen zender-ID. Scan een code op de doos van de zender."
+          }
+        }
+      }
     },
     "This code has no transmitter ID. Try the other code on the transmitter box.": {
       "comment": "Scanner hint: Dexcom barcode without a transmitter ID",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze code bevat geen zender-ID. Probeer de andere code op de doos van de zender."
+          }
+        }
+      }
     },
     "This is %1$@ away from the current sensor reading. A change this large can make the sensor less accurate. Try to keep each calibration within %2$@ of the sensor reading.": {
       "comment": "Calibration deviation warning (1: deviation with unit, 2: recommended maximum with unit)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit wijkt %1$@ af van de huidige sensorwaarde. Zo'n grote verandering kan de sensor minder nauwkeurig maken. Probeer elke kalibratie binnen %2$@ van de sensorwaarde te houden."
+          }
+        }
+      }
     },
     "This sensor is less than one day old. Its readings may still settle.": {
       "comment": "Calibration entry warning: sensor in its first day",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze sensor is nog geen dag oud. De waarden kunnen nog inregelen."
+          }
+        }
+      }
     },
     "This transmitter is at the end of its life. It cannot start a new sensor. To pair a new transmitter, go to Transmitter Details.": {
       "comment": "Status message when the transmitter is past its life",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze zender is aan het einde van zijn levensduur. Hij kan geen nieuwe sensor starten. Ga naar Zenderdetails om een nieuwe zender te koppelen."
+          }
+        }
+      }
     },
     "This transmitter is past the end of its life. It still sends readings for a running session, but it cannot start a new sensor.": {
       "comment": "Footer shown when the transmitter has expired",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze zender is over het einde van zijn levensduur heen. Hij stuurt nog waarden voor een lopende sessie, maar kan geen nieuwe sensor starten."
+          }
+        }
+      }
     },
     "This transmitter reports an extended lifetime of 180 days, so it is a modified transmitter. Warmup is shorter, and you can select the session length.": {
       "comment": "Footer explaining Anubis detection",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze zender meldt een verlengde levensduur van 180 dagen, dus het is een aangepaste zender. Het opwarmen is korter en je kunt de sessieduur kiezen."
+          }
+        }
+      }
     },
     "Transmitter": {
       "comment": "Navigation title for transmitter details",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zender"
+          }
+        }
+      }
     },
     "Transmitter Battery Very Low": {
       "comment": "Settings warning title when the transmitter battery is very low",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zenderbatterij bijna leeg"
+          }
+        }
+      }
     },
     "Transmitter Details": {
       "comment": "Row to transmitter details",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zenderdetails"
+          }
+        }
+      }
     },
     "Transmitter Expired": {
       "comment": "Status highlight when the transmitter is past end of life",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zender verlopen"
+          }
+        }
+      }
     },
     "Transmitter ID": {
       "comment": "Navigation title for transmitter ID entry",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zender-ID"
+          }
+        }
+      }
     },
     "Transmitter Low": {
       "comment": "Status highlight when the transmitter battery is very low",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zender bijna leeg"
+          }
+        }
+      }
     },
     "Turn On": {
       "comment": "Confirm the watch reading the G6 transmitter directly",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet aan"
+          }
+        }
+      }
     },
     "Unknown": {
       "comment": "Placeholder for unknown value",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onbekend"
+          }
+        }
+      }
     },
     "Use the Anubis extra channel?": {
       "comment": "Confirmation title for switching to the Anubis extra Bluetooth slot",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het extra Anubis-kanaal gebruiken?"
+          }
+        }
+      }
     },
     "Use the receiver or pump channel?": {
       "comment": "Confirmation title for switching to the receiver or pump Bluetooth slot",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het kanaal van ontvanger of pomp gebruiken?"
+          }
+        }
+      }
     },
     "Use This Channel": {
       "comment": "Confirm switching the transmitter Bluetooth slot",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik dit kanaal"
+          }
+        }
+      }
     },
     "Use This Code": {
       "comment": "Sensor code submit button",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik deze code"
+          }
+        }
+      }
     },
     "Voltage A": {
       "comment": "Transmitter detail label for battery A",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spanning A"
+          }
+        }
+      }
     },
     "Voltage B": {
       "comment": "Transmitter detail label for battery B",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spanning B"
+          }
+        }
+      }
     },
     "Voltage B is getting low. The transmitter should last until the end of your current sensor. Order a new transmitter now.": {
       "comment": "Footer shown when battery B is low",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spanning B wordt laag. De zender zou het einde van je huidige sensor moeten halen. Bestel nu een nieuwe zender."
+          }
+        }
+      }
     },
     "Voltage B is very low. This transmitter may stop sending readings at any time, also during a session. Replace it as soon as possible.": {
       "comment": "Footer shown when battery B is very low",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spanning B is erg laag. Deze zender kan op elk moment stoppen met waarden sturen, ook tijdens een sessie. Vervang hem zo snel mogelijk."
+          }
+        }
+      }
     },
     "Waiting for you to accept pairing…": {
       "comment": "Pairing status: awaiting prompt",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachten tot je het koppelen accepteert…"
+          }
+        }
+      }
     },
     "Warming Up": {
       "comment": "Status title during warm-up",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opwarmen"
+          }
+        }
+      }
     },
     "Warming up.": {
       "comment": "Lifecycle row during warm-up of unknown length",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opwarmen."
+          }
+        }
+      }
     },
     "Warming up:": {
       "comment": "Lifecycle row label during warm-up, followed by the remaining time",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opwarmen:"
+          }
+        }
+      }
     },
     "Warmup": {
       "comment": "Navigation title for warm-up screen",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opwarmen"
+          }
+        }
+      }
     },
     "Warmup is complete": {
       "comment": "Warm-up screen heading once warm-up has completed",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opwarmen is klaar"
+          }
+        }
+      }
     },
     "Warmup takes about %d minutes. You get no glucose readings until it ends.": {
       "comment": "Warm-up duration explanation (1: minutes)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opwarmen duurt ongeveer %d minuten. Tot het klaar is, krijg je geen glucosewaarden."
+          }
+        }
+      }
     },
     "Wash and dry your hands fully.": {
       "comment": "Insert step 1 body",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was je handen en droog ze goed af."
+          }
+        }
+      }
     },
     "Wash and dry your hands with soap and water before the test. Do not use a hand gel. Sugar or lotion on a finger gives a wrong meter value, and the calibration teaches that value to the sensor.": {
       "comment": "Calibration advice: clean hands",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was je handen met water en zeep en droog ze af voor de meting. Gebruik geen handgel. Suiker of crème op een vinger geeft een verkeerde meterwaarde, en de kalibratie leert die waarde aan de sensor."
+          }
+        }
+      }
     },
     "Wash your hands first": {
       "comment": "Calibration advice heading: clean hands",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was eerst je handen"
+          }
+        }
+      }
     },
     "When they connect for the first time, iOS shows a Bluetooth pairing request. Tap Pair within about a minute. If the request disappears, the app tries again at the next connection.": {
       "comment": "Pairing callout body about the iOS prompt",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als ze voor het eerst verbinding maken, toont iOS een Bluetooth-koppelverzoek. Tik binnen ongeveer een minuut op Koppel. Verdwijnt het verzoek, dan probeert de app het opnieuw bij de volgende verbinding."
+          }
+        }
+      }
     },
     "With %1$@, your current sensor ended on %2$@. The app shows it as expired and sends its expiry alerts immediately. The session on the transmitter continues until you stop it.": {
       "comment": "Confirmation message when a shorter session length ends the current sensor (1: length in days, 2: end date)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met %1$@ is je huidige sensor op %2$@ geëindigd. De app toont hem als verlopen en stuurt meteen de meldingen over het verlopen. De sessie op de zender gaat door tot je hem stopt."
+          }
+        }
+      }
     },
     "With a sensor code, the G6 is factory calibrated and does not need calibrations. A calibration tells the sensor to use your meter value instead of its own value. Calibrate only when a small difference stays for hours and more than one fingerstick confirms it.": {
       "comment": "Calibration advice: calibration is optional",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met een sensorcode is de G6 in de fabriek gekalibreerd en heeft hij geen kalibraties nodig. Een kalibratie laat de sensor jouw meterwaarde gebruiken in plaats van zijn eigen waarde. Kalibreer alleen als een klein verschil uren blijft bestaan en meer dan één vingerprik dat bevestigt."
+          }
+        }
+      }
     },
     "With a sensor code, the G6 is factory calibrated. Calibrate only when glucose is steady.": {
       "comment": "Calibration entry: caution shown every time",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met een sensorcode is de G6 in de fabriek gekalibreerd. Kalibreer alleen als je glucose stabiel is."
+          }
+        }
+      }
     },
     "Without the code, the sensor cannot use its factory calibration. The transmitter then asks for two fingerstick values after warmup, and for one value each day after that. The code is on the applicator label.": {
       "comment": "Confirmation message explaining a code-less session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zonder de code kan de sensor zijn fabriekskalibratie niet gebruiken. De zender vraagt dan na het opwarmen om twee vingerprikwaarden, en daarna om één waarde per dag. De code staat op het label van de applicator."
+          }
+        }
+      }
     },
     "You are almost done. The sensor session starts next.": {
       "comment": "Attach step 5 note",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je bent bijna klaar. Daarna start de sensorsessie."
+          }
+        }
+      }
     },
     "You can start without one. The transmitter then asks for two fingerstick glucose values after warmup, and for one more value each day.": {
       "comment": "Sensor code callout body explaining calibration",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je kunt zonder starten. De zender vraagt dan na het opwarmen om twee vingerprikwaarden, en daarna om één waarde per dag."
+          }
+        }
+      }
     },
     "You enter the ID of the new transmitter. Then you can start a sensor session on it. Your other settings stay the same.": {
       "comment": "Confirmation message for pairing a new transmitter with no session running",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je voert de ID van de nieuwe zender in. Daarna kun je er een sensorsessie op starten. Je andere instellingen blijven hetzelfde."
+          }
+        }
+      }
     },
     "You get no readings until you start a new sensor. You cannot restart a stopped session.": {
       "comment": "Confirmation message for stopping a session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je krijgt geen waarden tot je een nieuwe sensor start. Een gestopte sessie kun je niet opnieuw starten."
+          }
+        }
+      }
     },
     "Your current sensor session will end. The session is on the transmitter, so it cannot move to a new transmitter. After pairing, you start a new session. You can continue with the sensor that you wear now. If your old transmitter is still attached and you want a clean stop, stop the sensor first. Your other settings stay the same.": {
       "comment": "Confirmation message for pairing a new transmitter while a session is running",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je huidige sensorsessie stopt. De sessie staat op de zender, dus die kan niet naar een nieuwe zender. Na het koppelen start je een nieuwe sessie. Je kunt doorgaan met de sensor die je nu draagt. Zit je oude zender nog vast en wil je netjes stoppen, stop dan eerst de sensor. Je andere instellingen blijven hetzelfde."
+          }
+        }
+      }
     },
     "Your glucose is changing now. Wait until the trend is flat.": {
       "comment": "Calibration entry warning: trend is not flat",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je glucose verandert nu. Wacht tot de trend vlak is."
+          }
+        }
+      }
     },
     "Your sensor is warming up": {
       "comment": "Warm-up screen heading",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je sensor warmt op"
+          }
+        }
+      }
     },
     "Your sensor is warming up. During the %@ warmup, you get no alerts, alarms or glucose readings.": {
       "comment": "Status message during warmup (1: warmup duration, e.g. 2-hour)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je sensor warmt op. Tijdens de %@ opwarmtijd krijg je geen meldingen, alarmen of glucosewaarden."
+          }
+        }
+      }
     },
     "Your sensor reached the end of its session length. The transmitter still sends readings, and this app still uses them. Replace the sensor soon. To end the session, use Stop Sensor Session.": {
       "comment": "Status message when the session length passed but readings still arrive",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je sensor heeft het einde van zijn sessieduur bereikt. De zender stuurt nog waarden en deze app gebruikt ze nog. Vervang de sensor binnenkort. Gebruik Stop sensorsessie om de sessie te beëindigen."
+          }
+        }
+      }
     },
     "Your sensor session ends in less than 24 hours. Prepare a new sensor.": {
       "comment": "Status message in the last 24 hours of a session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je sensorsessie eindigt binnen 24 uur. Leg een nieuwe sensor klaar."
+          }
+        }
+      }
     },
     "Your sensor stopped working. Remove it and replace it now. You get no glucose readings until you replace it.": {
       "comment": "Status message after a sensor failure",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je sensor werkt niet meer. Verwijder hem en vervang hem nu. Je krijgt geen glucosewaarden tot je hem vervangt."
+          }
+        }
+      }
     },
     "Your sensor works normally.": {
       "comment": "Status message during a normal session",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je sensor werkt normaal."
+          }
+        }
+      }
     },
     "Your sensor's end has already passed": {
       "comment": "Confirmation title when a shorter session length ends the current sensor",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het einde van je sensor is al voorbij"
+          }
+        }
+      }
     },
     "Your transmitter communicates with your phone about once every 5 minutes, so this can take a few minutes. Keep your phone near the transmitter.": {
       "comment": "Pairing: explanation of the 5-minute cycle",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je zender communiceert ongeveer eens per 5 minuten met je telefoon, dus dit kan een paar minuten duren. Houd je telefoon bij de zender."
+          }
+        }
+      }
     },
     "–": {
       "comment": "Placeholder for a missing sensor reading",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "–"
+          }
+        }
+      }
     },
     "– – –": {
       "comment": "No glucose value representation (3 dashes for mg/dL)",
-      "extractionState": "manual"
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "– – –"
+          }
+        }
+      }
     },
     "Waiting for Reading": {
       "extractionState": "manual",
-      "comment": "Status highlight before the first reading arrives, after setup, a relaunch or a switch from CGMBLEKit"
+      "comment": "Status highlight before the first reading arrives, after setup, a relaunch or a switch from CGMBLEKit",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachten op meting"
+          }
+        }
+      }
     },
     "Known after the first reading.": {
       "extractionState": "manual",
-      "comment": "Lifecycle row before the first reading, when the session is not known yet"
+      "comment": "Lifecycle row before the first reading, when the session is not known yet",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekend na de eerste meting."
+          }
+        }
+      }
     },
     "Readings show here once the app connected to the transmitter receives its next one, within 5 minutes.": {
       "extractionState": "manual",
-      "comment": "Status message before the first reading in passive mode"
+      "comment": "Status message before the first reading in passive mode",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waarden verschijnen hier zodra de app die met de zender verbonden is de volgende ontvangt, binnen 5 minuten."
+          }
+        }
+      }
     },
     "The first reading arrives within 5 minutes.": {
       "extractionState": "manual",
-      "comment": "Status message before the first reading"
+      "comment": "Status message before the first reading",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De eerste meting komt binnen 5 minuten."
+          }
+        }
+      }
+    },
+    "Next reading": {
+      "comment": "Elara sensor card tile: time until the next G6 reading",
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgende meting"
+          }
+        }
+      }
+    },
+    "Transmitter Battery": {
+      "comment": "Elara sensor card tile: transmitter battery level",
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zenderbatterij"
+          }
+        }
+      }
+    },
+    "Site": {
+      "comment": "Elara sensor card tile: where the sensor was last placed",
+      "extractionState": "manual",
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plek"
+          }
+        }
+      }
     }
   },
   "version": "1.1"
