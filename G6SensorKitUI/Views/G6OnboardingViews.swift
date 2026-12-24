@@ -410,11 +410,11 @@ struct G6TransmitterIDEntryView: View {
                     VStack(spacing: 6) {
                         if let validationMessage = validationMessage {
                             Text(validationMessage)
-                                .foregroundColor(.red)
+                                .foregroundColor(Color("LoopRed"))
                         }
                         if let scanFailedMessage = scanFailedMessage {
                             Text(verbatim: scanFailedMessage)
-                                .foregroundColor(.red)
+                                .foregroundColor(Color("LoopRed"))
                         }
                     }
                     .font(.subheadline)
@@ -628,11 +628,11 @@ struct G6SensorCodeEntryView: View {
                     VStack(spacing: 6) {
                         if let validationMessage = validationMessage {
                             Text(validationMessage)
-                                .foregroundColor(.red)
+                                .foregroundColor(Color("LoopRed"))
                         }
                         if let scanFailedMessage = scanFailedMessage {
                             Text(verbatim: scanFailedMessage)
-                                .foregroundColor(.red)
+                                .foregroundColor(Color("LoopRed"))
                         }
                     }
                     .font(.subheadline)
