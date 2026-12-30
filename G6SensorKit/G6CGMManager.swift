@@ -36,7 +36,7 @@ public enum G6ConnectionPhase: Equatable {
 public final class G6CGMManager: CGMManager {
 
     /// Readings this stale stop counting as a live signal.
-    private static let signalLossInterval: TimeInterval = .minutes(20)
+    private static let signalLossInterval = SensorCondition.signalLossInterval
 
     /// When this manager started: after a migration from CGMBLEKit, a new
     /// setup or a relaunch with no saved reading, "no reading yet" is only a
@@ -47,7 +47,7 @@ public final class G6CGMManager: CGMManager {
     /// No reading has arrived yet, and it is too early to call that a signal
     /// loss, or (passive mode, nothing observed yet) to call it no sensor.
     public var isAwaitingFirstReading: Bool {
-        guard state.latestReading == nil, !state.isInWarmup,
+        guard state.latestReading == nil, !state.isInWarmup, state.sensorCondition != .temporaryIssue,
               Date().timeIntervalSince(startedAt) <= Self.signalLossInterval
         else {
             return false
@@ -113,9 +113,17 @@ public final class G6CGMManager: CGMManager {
     /// transmitter's state settles the question.
     private var unverifiedSessionStart: SessionStartResponse?
 
+    /// A session start went out and the reading that ends its connection has
+    /// not arrived yet. That reading can predate the start.
+    private let lockedStartJustSent = Locked(false)
+
     /// The session a user stop just ended. The cycle that sent the stop read
     /// the time before it, so its reading still shows that session.
     private let lockedJustStoppedSession: Locked<(start: Date, stoppedAt: Date)?> = Locked(nil)
+
+    /// A low battery read waiting for the next read to confirm it. In memory
+    /// only: after a relaunch the next low read is confirmed again.
+    private let lockedLowBatteryConfirmation = Locked(LowBatteryConfirmation())
 
     /// Alerts currently raised, so an ongoing condition is not re-issued on
     /// every connection. In memory only: on relaunch the first evaluation
@@ -249,15 +257,6 @@ public final class G6CGMManager: CGMManager {
         logStateSnapshot()
     }
 
-    public var delegateQueue: DispatchQueue! {
-        get {
-            return delegate.queue
-        }
-        set {
-            delegate.queue = newValue
-        }
-    }
-
     private let delegate = WeakSynchronizedDelegate<CGMManagerDelegate>()
 
     public var debugDescription: String {
@@ -303,7 +302,7 @@ public final class G6CGMManager: CGMManager {
 
     private func notifyDelegateOfStateChange() {
         delegate.notify { delegate in
-            delegate?.cgmManagerDidUpdateState(self)
+            await delegate?.cgmManagerDidUpdateState(self)
         }
     }
 
@@ -473,7 +472,7 @@ public final class G6CGMManager: CGMManager {
                 failureMessage: LocalizedString("Stopped by user", comment: "Reason recorded when a session ends because the user stopped it")
             )
             delegate.notify { delegate in
-                delegate?.cgmManager(self, hasNew: [sensorEnded])
+                await delegate?.cgmManager(self, hasNew: [sensorEnded])
             }
         }
         mutateState { state in
@@ -572,7 +571,7 @@ public final class G6CGMManager: CGMManager {
                 failureMessage: LocalizedString("Ended because you replaced the transmitter", comment: "Reason recorded when a session ends due to a transmitter swap")
             )
             delegate.notify { delegate in
-                delegate?.cgmManager(self, hasNew: [sensorEnded])
+                await delegate?.cgmManager(self, hasNew: [sensorEnded])
             }
 
             // No stop is sent to the old transmitter: commands go out only
@@ -592,7 +591,7 @@ public final class G6CGMManager: CGMManager {
                 expectedLifetime: state.transmitterLifetime
             )
             delegate.notify { delegate in
-                delegate?.cgmManager(self, hasNew: [ended])
+                await delegate?.cgmManager(self, hasNew: [ended])
             }
         }
 
@@ -602,7 +601,8 @@ public final class G6CGMManager: CGMManager {
         session?.stop()
         lockedCommandQueue.mutate { $0.removeAll() }
         lockedInFlightCommand.mutate { $0 = nil }
-        lockedRaisedAlerts.mutate { $0 = [] }
+        // A low read from the old transmitter must not confirm the new one's.
+        lockedLowBatteryConfirmation.mutate { $0.reset() }
 
         mutateState { state in
             state.transmitterID = id
@@ -618,6 +618,8 @@ public final class G6CGMManager: CGMManager {
             state.undeliveredCommands = []
             state.lastSessionStartFailure = nil
             state.battery = nil
+            // Or a sensor that failed on the old transmitter shows as failed on the new one.
+            state.algorithmStateRawValue = nil
             state.algorithmStateDate = nil
         }
 
@@ -711,10 +713,17 @@ public final class G6CGMManager: CGMManager {
     }
 
     public var inSignalLoss: Bool {
-        guard state.sensorStartDate != nil, !state.isInWarmup, let date = state.latestReading?.date else {
-            return false
+        return state.sensorStartDate != nil && !state.isInWarmup && state.sensorCondition == .signalLoss
+    }
+
+    /// The state's condition, plus a first reading that is overdue.
+    public var sensorCondition: SensorCondition? {
+        if let condition = state.sensorCondition {
+            return condition
         }
-        return Date().timeIntervalSince(date) > Self.signalLossInterval
+        let isFirstReadingOverdue = state.latestReading == nil && state.sensorStartDate != nil
+            && !state.isInWarmup && !isAwaitingFirstReading
+        return isFirstReadingOverdue ? .signalLoss : nil
     }
 
     public var isInoperable: Bool {
@@ -777,7 +786,7 @@ public final class G6CGMManager: CGMManager {
                 }
             }
 
-            if let last = state.battery?.date, Date().timeIntervalSince(last) < Self.batteryReadInterval {
+            if let last = state.battery, last.hasPlausibleVoltage, Date().timeIntervalSince(last.date) < Self.batteryReadInterval {
                 // Battery was read recently.
             } else {
                 session.shouldReadBattery = true
@@ -814,21 +823,21 @@ public final class G6CGMManager: CGMManager {
 }
 
 
-// MARK: - DeviceConfigurationSharing
+// MARK: - PluginConfigurationSharing
 
-extension G6CGMManager: DeviceConfigurationSharing {
+extension G6CGMManager: PluginConfigurationSharing {
 
     /// Reads the transmitter another controller shares, on the slot that
     /// controller picked so the two never take each other's connection.
-    public convenience init?(adopting configuration: SharedDeviceConfiguration, localState: [String: Any]?) {
+    public convenience init?(adopting configuration: SharedPluginConfiguration, localState: [String: Any]?) {
         guard let state = G6CGMManagerState.adopted(from: configuration.state) else {
             return nil
         }
         self.init(state: state)
     }
 
-    public func exportConfiguration() -> SharedDeviceConfiguration {
-        return SharedDeviceConfiguration(managerIdentifier: pluginIdentifier, asOf: Date(), state: state.sharedState)
+    public func exportConfiguration() -> SharedPluginConfiguration {
+        return SharedPluginConfiguration(managerIdentifier: pluginIdentifier, asOf: Date(), state: state.sharedState)
     }
 
     public var isConfigurationSharingEnabled: Bool {
@@ -878,29 +887,39 @@ extension G6CGMManager: TransmitterSessionDelegate {
         log.error("Session error: %{public}@", String(describing: error))
         connectionPhase = .searching
         delegate.notify { delegate in
-            delegate?.cgmManager(self, hasNew: .error(error))
+            await delegate?.cgmManager(self, hasNew: .error(error))
         }
     }
 
     public func transmitterSession(_ session: any TransmitterSessioning, didRead glucose: Glucose) {
+        // The Dexcom app can read glucose twice in one connection.
+        let isDuplicate = syncIdentifier(for: glucose) == state.latestReading?.syncIdentifier
+        let sample = isDuplicate ? nil : newGlucoseSample(from: glucose)
+
+        // Before the new state: every state change evaluates the alerts, and a
+        // sensor that is OK again with only an old reading looks like a signal
+        // loss.
+        if sample != nil {
+            store(glucose)
+        }
         reconcileSession(with: glucose)
 
-        // The Dexcom app can read glucose twice in one connection.
-        guard syncIdentifier(for: glucose) != state.latestReading?.syncIdentifier else {
+        guard !isDuplicate else {
             return
         }
 
-        guard let sample = newGlucoseSample(from: glucose) else {
+        guard let sample = sample else {
             // Unreliable value: tell the host explicitly so it can surface
-            // staleness rather than silently showing nothing.
+            // staleness rather than silently showing nothing. The reason is in
+            // the state `reconcileSession` just stored, which the status
+            // highlight and the alerts read.
             log.default("Reading not usable, state: %{public}@", String(describing: glucose.state))
             delegate.notify { delegate in
-                delegate?.cgmManager(self, hasNew: .unreliableData)
+                await delegate?.cgmManager(self, hasNew: .unreliableData)
             }
             return
         }
 
-        store(glucose)
         deliver([sample])
     }
 
@@ -954,7 +973,25 @@ extension G6CGMManager: TransmitterSessionDelegate {
     }
 
     public func transmitterSession(_ session: any TransmitterSessioning, didReadBattery message: BatteryStatusRxMessage) {
+        guard message.hasPlausibleVoltage else {
+            log.default("Ignoring implausible battery read: A %d, B %d, resist %d", Int(message.voltageA), Int(message.voltageB), Int(message.resist))
+            return
+        }
+
         log.default("Battery: A %d, B %d, resist %d", Int(message.voltageA), Int(message.voltageB), Int(message.resist))
+
+        // The first real value after the wake-up ramp may be low, so a low
+        // read is confirmed by the next cycle's read before it can alert.
+        // Passive mode can't ask for a read, so it stores what it observes.
+        if let activeSession = session as? TransmitterSession {
+            var store = true
+            lockedLowBatteryConfirmation.mutate { store = $0.shouldStore(message, at: Date()) }
+            guard store else {
+                log.default("Low battery read; confirming with the next cycle's read before storing")
+                activeSession.shouldReadBattery = true
+                return
+            }
+        }
 
         mutateState { state in
             state.battery = G6BatteryStatus(message: message)
@@ -1043,6 +1080,14 @@ extension G6CGMManager: TransmitterSessionDelegate {
             ))
         }
 
+        let replacedKnownSession = transition.sensorStarted && state.sensorStartDate != nil
+
+        var startJustSent = false
+        lockedStartJustSent.mutate { value in
+            startJustSent = value
+            value = false
+        }
+
         mutateState { state in
             state.transmitterStartDate = glucose.activationDate
             state.sensorStartDate = sessionStartDate
@@ -1056,7 +1101,13 @@ extension G6CGMManager: TransmitterSessionDelegate {
             } else if let code = self.unverifiedSessionStart, !code.isAccepted {
                 state.lastSessionStartFailure = self.describeStartRefusal(code)
             }
-            if sessionStartDate == nil {
+            if !SessionReconciler.keepsSensorCode(
+                sessionStart: sessionStartDate,
+                state: algorithmState,
+                startJustSent: startJustSent,
+                replacedKnownSession: replacedKnownSession,
+                isPassive: state.passiveModeEnabled
+            ) {
                 state.sensorCode = nil
             }
         }
@@ -1074,7 +1125,7 @@ extension G6CGMManager: TransmitterSessionDelegate {
         }
 
         delegate.notify { delegate in
-            delegate?.cgmManager(self, hasNew: valid)
+            await delegate?.cgmManager(self, hasNew: valid)
         }
     }
 
@@ -1103,7 +1154,7 @@ extension G6CGMManager: TransmitterSessionDelegate {
 
     private func deliver(_ samples: [NewGlucoseSample]) {
         delegate.notify { delegate in
-            delegate?.cgmManager(self, hasNew: .newData(samples))
+            await delegate?.cgmManager(self, hasNew: .newData(samples))
         }
     }
 
@@ -1269,6 +1320,7 @@ extension G6CGMManager: TransmitterCommandSource {
         case .startSensor(_, let sensorCode):
             unverifiedSessionStart = (response as? SessionStartRxMessage)
                 .flatMap { SessionStartResponse(rawValue: $0.received) }
+            lockedStartJustSent.mutate { $0 = true }
 
             mutateState { state in
                 // Recorded on delivery, not on a claimed success: the code was
@@ -1287,7 +1339,7 @@ extension G6CGMManager: TransmitterCommandSource {
                     failureMessage: LocalizedString("Stopped by user", comment: "Reason recorded when a session ends because the user stopped it")
                 )
                 delegate.notify { delegate in
-                    delegate?.cgmManager(self, hasNew: [sensorEnded])
+                    await delegate?.cgmManager(self, hasNew: [sensorEnded])
                 }
             }
             mutateState { state in

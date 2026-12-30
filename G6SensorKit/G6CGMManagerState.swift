@@ -141,7 +141,7 @@ public struct G6CGMManagerState: RawRepresentable {
     }
 
     public var batteryLevel: BatteryLevel {
-        guard let battery = battery else {
+        guard let battery = battery, battery.hasPlausibleVoltage else {
             return .unknown
         }
         if battery.isVeryLow {
@@ -253,7 +253,9 @@ public struct G6CGMManagerState: RawRepresentable {
                 ?? [],
             algorithmStateRawValue: (rawValue["algorithmState"] as? Int).map { UInt8(clamping: $0) },
             algorithmStateDate: rawValue["algorithmStateDate"] as? Date,
-            battery: (rawValue["battery"] as? G6BatteryStatus.RawValue).flatMap(G6BatteryStatus.init(rawValue:))
+            battery: (rawValue["battery"] as? G6BatteryStatus.RawValue)
+                .flatMap(G6BatteryStatus.init(rawValue:))
+                .flatMap { $0.hasPlausibleVoltage ? $0 : nil }
         )
 
         configuredByAnotherController = rawValue["configuredByAnotherController"] as? Bool ?? false
@@ -407,6 +409,14 @@ public struct G6CGMManagerState: RawRepresentable {
     /// readings carry no usable glucose, so `latestReading` never shows it.
     public var isSensorFailed: Bool {
         return algorithmStateRawValue.map { CalibrationState(rawValue: $0).isSensorFailed } ?? false
+    }
+
+    public var sensorCondition: SensorCondition? {
+        return SensorCondition.current(
+            state: algorithmStateRawValue.map(CalibrationState.init(rawValue:)),
+            stateDate: algorithmStateDate,
+            latestReadingDate: latestReading?.date
+        )
     }
 
     /// Past its reported lifetime. An expired transmitter still authenticates
@@ -599,6 +609,9 @@ public struct G6StoredReading: RawRepresentable, Equatable {
 public struct G6BatteryStatus: RawRepresentable, Equatable {
     public typealias RawValue = [String: Any]
 
+    /// Minimum plausible voltage in millivolts for a live transmitter.
+    public static let minimumPlausibleMillivolts = Int(BatteryStatusRxMessage.minimumPlausibleVoltage) * 10
+
     /// Battery B gives out first.
     public static let lowMillivolts = 2750
     public static let veryLowMillivolts = 2700
@@ -671,12 +684,17 @@ public struct G6BatteryStatus: RawRepresentable, Equatable {
         return Int(voltageB) * 10
     }
 
+    public var hasPlausibleVoltage: Bool {
+        return voltageAMillivolts >= Self.minimumPlausibleMillivolts
+            && voltageBMillivolts >= Self.minimumPlausibleMillivolts
+    }
+
     public var isLow: Bool {
-        return voltageBMillivolts <= Self.lowMillivolts
+        return hasPlausibleVoltage && voltageBMillivolts <= Self.lowMillivolts
     }
 
     public var isVeryLow: Bool {
-        return voltageBMillivolts <= Self.veryLowMillivolts
+        return hasPlausibleVoltage && voltageBMillivolts <= Self.veryLowMillivolts
     }
 }
 
