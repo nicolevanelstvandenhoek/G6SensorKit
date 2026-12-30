@@ -1037,7 +1037,7 @@ extension G6SettingsView {
     private var elaraProgressColor: Color {
         switch viewModel.phase {
         case .expired, .failed, .transmitterExpired: return guidanceColors.critical
-        case .expiringSoon, .signalLoss: return guidanceColors.warning
+        case .expiringSoon, .sensorIssue, .signalLoss: return guidanceColors.warning
         case .warmup, .awaitingReading: return glucoseTintColor
         case .active, .noSession: return Color("LoopGreen")
         }
@@ -1056,7 +1056,7 @@ extension G6SettingsView {
             return viewModel.remaining == nil
                 ? LocalizedString("Warming up.", comment: "Lifecycle row during warm-up of unknown length")
                 : LocalizedString("Warming up:", comment: "Lifecycle row label during warm-up, followed by the remaining time")
-        case .active, .expiringSoon, .signalLoss, .awaitingReading:
+        case .active, .expiringSoon, .sensorIssue, .signalLoss, .awaitingReading:
             if viewModel.remaining != nil {
                 return LocalizedString("Sensor expires in:", comment: "Lifecycle row label during the session, followed by the remaining time")
             }
